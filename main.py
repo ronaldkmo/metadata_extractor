@@ -9,6 +9,9 @@ from os.path import join
 from os import makedirs
 import utils
 
+import logging
+logger = logging.getLogger(__name__)
+
 @hydra.main(version_base=None, config_path="conf", config_name="config")
 def main(cfg : DictConfig) -> None:
     audio_path = cfg.input.audio_path
@@ -40,5 +43,7 @@ def main(cfg : DictConfig) -> None:
             metadata.append(lowest)
 
             writer.writerow(metadata)
+    logger.info('Done')
+
 if __name__ == '__main__':
     main()
