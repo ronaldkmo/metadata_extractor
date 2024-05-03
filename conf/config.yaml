@@ -1,0 +1,10 @@
+input:
+  #audio_path: '/Users/ronaldmo/Downloads/project/voice_dataset/audio/Short Sample/Bounces/Male/Male UK'
+  audio_path: '../data/voice_dataset/audio/Short Sample/Bounces/Male/Male UK'
+output:
+  result_path: 'results'
+  csv_path: 'metadata.csv'
+transform:
+  hop_size: 512
+  n_fft: 128
+  win_length: 2048
