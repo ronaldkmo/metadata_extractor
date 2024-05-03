@@ -7,32 +7,20 @@ import csv
 from tqdm import tqdm
 import glob
 from os.path import join
+from os import makedirs
 import utils
 
 @hydra.main(version_base=None, config_path="conf", config_name="config")
 def main(cfg : DictConfig) -> None:
-
     audio_path = cfg.input.audio_path
     csv_path = cfg.output.csv_path
     result_path = cfg.output.result_path
+    makedirs(result_path, exist_ok=True)
 
     hop_size = cfg.transform.hop_size
     win_length = cfg.transform.win_length
 
     audios = sorted(glob.glob(join(audio_path, '*')))
-    '''
-    audios = ['../data/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_81.wav',
-            '../data/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_82.wav',
-            '../data/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_83.wav',
-            '../data/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_84.wav',
-            '../data/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_85.wav',
-            '../data/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_86.wav',
-            '../data/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_87.wav',
-            '../data/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_88.wav',
-            '../data/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_89.wav',
-            '../data/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_90.wav',
-            ]
-    '''
 
     with open(csv_path, 'w') as csv_file:
         writer = csv.writer(csv_file)

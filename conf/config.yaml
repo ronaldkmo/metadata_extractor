@@ -1,9 +1,9 @@
+root_dir: /Users/ronaldmo/Downloads/project/casbi_voice_project
 input:
-  #audio_path: '/Users/ronaldmo/Downloads/project/voice_dataset/audio/Short Sample/Bounces/Male/Male UK'
-  audio_path: '../data/voice_dataset/audio/Short Sample/Bounces/Male/Male UK'
+  audio_path: ${root_dir}/voice_dataset/audio/Short Sample/Bounces/Male/Male UK
 output:
-  result_path: 'results'
-  csv_path: 'metadata.csv'
+  result_path: ${root_dir}/metadata
+  csv_path: ${output.result_path}/metadata.csv
 transform:
   hop_size: 512
   n_fft: 128

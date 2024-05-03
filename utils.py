@@ -31,8 +31,7 @@ def get_amp_env(y, sr, out_fn, export=True, **kwargs):
         amp_env.append(amp_env_current_frame)
 
     if export:
-        if not exists(join(result_path, 'amp_env')):
-            makedirs(join(result_path, 'amp_env'))
+        makedirs(join(result_path, 'amp_env'), exist_ok=True)
 
         frames = range(len(amp_env))
         t = librosa.frames_to_time(frames, sr=sr, hop_length=hop_size)
@@ -101,8 +100,7 @@ def get_pitch_contour(audio_fn, sr, out_fn, **kwargs):
     plt.xlabel('Time (s)')
     plt.title('Pitch Contour')
 
-    if not exists(join(result_path, 'pitch_contour')):
-        makedirs(join(result_path, 'pitch_contour'))
+    makedirs(join(result_path, 'pitch_contour'), exist_ok=True)
 
     plt.savefig(join(result_path, 'pitch_contour', out_fn))
     plt.close()
