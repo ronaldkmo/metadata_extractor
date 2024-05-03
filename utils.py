@@ -64,7 +64,7 @@ def get_metadata(fn, csv_path, env_fn, **kwargs):
     metadata.append(format_str.format(librosa.get_duration(y=y, sr=sr)))
     metadata.append(True if len(y.shape) == 1 else False)
     metadata.append(
-        format_str.format(stats.mode(tempos).mode))  # print(stats.describe(tempos).mean, stats.mode(tempos).mode)
+        format_str.format(stats.mode(tempos).mode))
     metadata.append(format_str.format(max_db))
 
     return metadata
@@ -90,7 +90,7 @@ def get_pitch_contour(audio_fn, sr, out_fn, **kwargs):
     except ValueError as e:
         highest_note = '-'
         lowest_note = '-'
-        logger.info('Non-sining voice detected')
+        logger.info('Non-singing voice detected')
 
     times = librosa.frames_to_time(range(len(notes)), sr=sr, hop_length=hop_size)
   
@@ -109,8 +109,7 @@ def get_pitch_contour(audio_fn, sr, out_fn, **kwargs):
 
 
 def save_piano_roll(audio, start_pitch, end_pitch, out_fn, result_path, fs=22050):
-    model_output, midi_data, note_events = predict(audio) # print(model_output)
-
+    model_output, midi_data, note_events = predict(audio)
     piano_roll = midi_data.get_piano_roll(fs)[start_pitch:end_pitch]
 
     try:

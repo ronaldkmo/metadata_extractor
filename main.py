@@ -1,6 +1,5 @@
 import os
 os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
-import yaml
 from omegaconf import DictConfig, OmegaConf
 import hydra
 import csv
