@@ -6,5 +6,5 @@ output:
   csv_path: ${output.result_path}/metadata.csv
 transform:
   hop_size: 512
-  n_fft: 128
+  n_fft: 2048 
   win_length: 2048

@@ -13,7 +13,6 @@ import pretty_midi
 import logging
 logger = logging.getLogger(__name__)
 
-
 def get_amp_env(y, sr, out_fn, export=True, **kwargs):
     amin = 1e-10
     hop_size = kwargs['hop_size']
@@ -52,7 +51,7 @@ def get_bpm(y, sr):
 
     return dtempo
 
-def get_metadata(fn, csv_path, env_fn, **kwargs):
+def get_metadata(fn, env_fn, **kwargs):
     metadata = []
     format_str = "{:.2f}"
     y, sr = librosa.load(fn, sr=None)
@@ -63,8 +62,7 @@ def get_metadata(fn, csv_path, env_fn, **kwargs):
     metadata.append(sr)
     metadata.append(format_str.format(librosa.get_duration(y=y, sr=sr)))
     metadata.append(True if len(y.shape) == 1 else False)
-    metadata.append(
-        format_str.format(stats.mode(tempos).mode))
+    metadata.append(format_str.format(stats.mode(tempos).mode))
     metadata.append(format_str.format(max_db))
 
     return metadata
@@ -72,6 +70,7 @@ def get_metadata(fn, csv_path, env_fn, **kwargs):
 def get_pitch_contour(audio_fn, sr, out_fn, **kwargs):
     hop_size = kwargs['hop_size']
     win_length = kwargs['win_length']
+
     result_path = kwargs['result_path']
 
     pitch, _ = pyin(audio_fn, inputSampleRate=None, frame_length=win_length, hop_length=hop_size)
@@ -85,8 +84,9 @@ def get_pitch_contour(audio_fn, sr, out_fn, **kwargs):
             notes.append(librosa.hz_to_midi(p)[0])
 
     try:
-        highest_note = librosa.midi_to_note(np.nanmax(notes))
-        lowest_note = librosa.midi_to_note(np.nanmin(notes))
+        highest_note = librosa.midi_to_note(np.nanmax(notes), unicode=False)
+        lowest_note = librosa.midi_to_note(np.nanmin(notes), unicode=False)
+
     except ValueError as e:
         highest_note = '-'
         lowest_note = '-'
