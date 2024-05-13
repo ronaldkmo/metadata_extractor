@@ -1,4 +1,3 @@
-project_name: male_uk
 root_dir: /Users/ronaldmo/Downloads/project/casbi_voice_project
 input:
   audio_path: ${root_dir}/voice_dataset/audio/Short Sample/Bounces/Male

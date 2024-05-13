@@ -1,2 +1,2 @@
 #!/bin/sh
-nohup python main.py input.audio_path=../data/voice_dataset/audio/Short\ Sample/Bounces/Male > extract.txt 2>&1 & 
+nohup python main.py input.audio_path=../data/voice_dataset/audio/Short\ Sample/Bounces/Male output.result_base_path=metadata > extract.txt 2>&1 & 
