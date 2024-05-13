@@ -64,7 +64,7 @@ def process_audio(audio_folder, cfg):
             fn_no_ext = fn.split('.')[0]
 
             metadata = utils.get_metadata(audio, fn_no_ext, n_fft=n_fft, hop_size=hop_size, result_path=result_path,
-                                          in_length=win_length)
+                                          win_length=win_length)
             feats = spec_feats.get_spec_feats(audio, fn_no_ext, n_fft=n_fft, hop_size=hop_size,
                                               result_path=result_path, out_fn=fn_no_ext, log_spec=log_spec)
 

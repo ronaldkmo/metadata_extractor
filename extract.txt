@@ -1,24 +1,20 @@
 scikit-learn version 1.4.1.post1 is not supported. Minimum required version: 0.17. Maximum required version: 1.1.2. Disabling scikit-learn conversion API.
-2024-05-13 18:25:05.808678: I tensorflow/core/util/util.cc:169] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2024-05-13 18:30:42.659779: I tensorflow/core/util/util.cc:169] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 Torch version 2.2.1+cu121 has not been tested with coremltools. You may run into unexpected errors. Torch 2.2.0 is the most recent version that has been tested.
 Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
 WARNING:root:tflite-runtime is not installed. If you plan to use a TFLite Model, reinstall basic-pitch with `pip install 'basic-pitch tflite-runtime'` or `pip install 'basic-pitch[tf]'
 WARNING:root:onnxruntime is not installed. If you plan to use an ONNX Model, reinstall basic-pitch with `pip install 'basic-pitch[onnx]'`
-Error executing job with overrides: ['input.audio_path=../data/voice_dataset/audio/Short Sample/Bounces/Male']
+  0%|          | 0/36 [00:00<?, ?it/s]  0%|          | 0/36 [00:00<?, ?it/s]
+Error executing job with overrides: ['input.audio_path=../data/voice_dataset/audio/Short Sample/Bounces/Male', 'output.result_base_path=metadata']
 Traceback (most recent call last):
   File "/home/ue0snk/Desktop/code/metadata_extractor/main.py", line 26, in main
     process_audio(audio_folder, cfg)
-  File "/home/ue0snk/Desktop/code/metadata_extractor/main.py", line 52, in process_audio
-    makedirs(result_path, exist_ok=True)
-  File "/home/ue0snk/anaconda3/lib/python3.10/os.py", line 215, in makedirs
-    makedirs(head, exist_ok=exist_ok)
-  File "/home/ue0snk/anaconda3/lib/python3.10/os.py", line 215, in makedirs
-    makedirs(head, exist_ok=exist_ok)
-  File "/home/ue0snk/anaconda3/lib/python3.10/os.py", line 215, in makedirs
-    makedirs(head, exist_ok=exist_ok)
-  [Previous line repeated 3 more times]
-  File "/home/ue0snk/anaconda3/lib/python3.10/os.py", line 225, in makedirs
-    mkdir(name, mode)
-PermissionError: [Errno 13] Permission denied: '/Users'
+  File "/home/ue0snk/Desktop/code/metadata_extractor/main.py", line 66, in process_audio
+    metadata = utils.get_metadata(audio, fn_no_ext, n_fft=n_fft, hop_size=hop_size, result_path=result_path,
+  File "/home/ue0snk/Desktop/code/metadata_extractor/utils.py", line 59, in get_metadata
+    amp_env, max_db = get_amp_env(y, sr, env_fn, **kwargs)
+  File "/home/ue0snk/Desktop/code/metadata_extractor/utils.py", line 20, in get_amp_env
+    win_length = kwargs['win_length']
+KeyError: 'win_length'
 
 Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
