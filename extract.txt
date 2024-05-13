@@ -1,20 +1,32 @@
 scikit-learn version 1.4.1.post1 is not supported. Minimum required version: 0.17. Maximum required version: 1.1.2. Disabling scikit-learn conversion API.
-2024-05-13 18:30:42.659779: I tensorflow/core/util/util.cc:169] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2024-05-13 18:38:13.505433: I tensorflow/core/util/util.cc:169] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 Torch version 2.2.1+cu121 has not been tested with coremltools. You may run into unexpected errors. Torch 2.2.0 is the most recent version that has been tested.
 Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
 WARNING:root:tflite-runtime is not installed. If you plan to use a TFLite Model, reinstall basic-pitch with `pip install 'basic-pitch tflite-runtime'` or `pip install 'basic-pitch[tf]'
 WARNING:root:onnxruntime is not installed. If you plan to use an ONNX Model, reinstall basic-pitch with `pip install 'basic-pitch[onnx]'`
-  0%|          | 0/36 [00:00<?, ?it/s]  0%|          | 0/36 [00:00<?, ?it/s]
-Error executing job with overrides: ['input.audio_path=../data/voice_dataset/audio/Short Sample/Bounces/Male', 'output.result_base_path=metadata']
-Traceback (most recent call last):
-  File "/home/ue0snk/Desktop/code/metadata_extractor/main.py", line 26, in main
-    process_audio(audio_folder, cfg)
-  File "/home/ue0snk/Desktop/code/metadata_extractor/main.py", line 66, in process_audio
-    metadata = utils.get_metadata(audio, fn_no_ext, n_fft=n_fft, hop_size=hop_size, result_path=result_path,
-  File "/home/ue0snk/Desktop/code/metadata_extractor/utils.py", line 59, in get_metadata
-    amp_env, max_db = get_amp_env(y, sr, env_fn, **kwargs)
-  File "/home/ue0snk/Desktop/code/metadata_extractor/utils.py", line 20, in get_amp_env
-    win_length = kwargs['win_length']
-KeyError: 'win_length'
-
-Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+  0%|          | 0/36 [00:00<?, ?it/s]2024-05-13 18:38:17.898139: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:975] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-05-13 18:38:17.916104: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:975] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-05-13 18:38:17.916193: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:975] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-05-13 18:38:17.916375: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX2 AVX_VNNI FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2024-05-13 18:38:17.917666: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:975] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-05-13 18:38:17.917756: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:975] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-05-13 18:38:17.917807: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:975] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-05-13 18:38:18.196160: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:975] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-05-13 18:38:18.196313: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:975] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-05-13 18:38:18.196377: I tensorflow/stream_executor/cuda/cuda_gpu_executor.cc:975] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero
+2024-05-13 18:38:18.196430: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1532] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 22127 MB memory:  -> device: 0, name: NVIDIA GeForce RTX 4090, pci bus id: 0000:01:00.0, compute capability: 8.9
+2024-05-13 18:38:19.388266: I tensorflow/stream_executor/cuda/cuda_dnn.cc:384] Loaded cuDNN version 8500
+2024-05-13 18:38:19.541664: W tensorflow/stream_executor/gpu/asm_compiler.cc:230] Falling back to the CUDA driver for PTX compilation; ptxas does not support CC 8.9
+2024-05-13 18:38:19.541684: W tensorflow/stream_executor/gpu/asm_compiler.cc:233] Used ptxas at ptxas
+2024-05-13 18:38:19.541740: W tensorflow/stream_executor/gpu/redzone_allocator.cc:314] UNIMPLEMENTED: ptxas ptxas too old. Falling back to the driver to compile.
+Relying on driver to perform ptx compilation. 
+Modify $PATH to customize ptxas location.
+This message will be only logged once.
+  3%|▎         | 1/36 [00:06<03:43,  6.39s/it]/home/ue0snk/Desktop/code/metadata_extractor/utils.py:86: RuntimeWarning: All-NaN axis encountered
+  highest_note = librosa.midi_to_note(np.nanmax(notes), unicode=False)
+[2024-05-13 18:38:23,455][utils][INFO] - Non-singing voice detected: ../data/voice_dataset/audio/Short Sample/Bounces/Male/Male France/Male_Fr_02.wav
+  6%|▌         | 2/36 [00:10<02:46,  4.89s/it]  8%|▊         | 3/36 [00:15<02:41,  4.91s/it] 11%|█         | 4/36 [00:19<02:34,  4.83s/it] 14%|█▍        | 5/36 [00:25<02:35,  5.00s/it][2024-05-13 18:38:42,868][utils][INFO] - Non-singing voice detected: ../data/voice_dataset/audio/Short Sample/Bounces/Male/Male France/Male_Fr_06.wav
+ 17%|█▋        | 6/36 [00:31<02:40,  5.35s/it] 19%|█▉        | 7/36 [00:36<02:33,  5.28s/it] 22%|██▏       | 8/36 [00:48<03:33,  7.62s/it] 25%|██▌       | 9/36 [00:53<02:59,  6.64s/it] 28%|██▊       | 10/36 [00:58<02:42,  6.24s/it] 31%|███       | 11/36 [01:04<02:35,  6.23s/it][2024-05-13 18:39:22,371][utils][INFO] - Non-singing voice detected: ../data/voice_dataset/audio/Short Sample/Bounces/Male/Male France/Male_Fr_12.wav
+ 33%|███▎      | 12/36 [01:10<02:24,  6.01s/it][2024-05-13 18:39:27,551][utils][INFO] - Non-singing voice detected: ../data/voice_dataset/audio/Short Sample/Bounces/Male/Male France/Male_Fr_13.wav
+ 36%|███▌      | 13/36 [01:14<02:04,  5.40s/it]

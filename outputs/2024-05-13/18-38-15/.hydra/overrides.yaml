@@ -1,0 +1,2 @@
+- input.audio_path=../data/voice_dataset/audio/Short Sample/Bounces/Male
+- output.result_base_path=metadata

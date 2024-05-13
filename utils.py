@@ -89,7 +89,7 @@ def get_pitch_contour(audio_fn, sr, out_fn, **kwargs):
     except ValueError as e:
         highest_note = '-'
         lowest_note = '-'
-        logger.info('Non-singing voice detected')
+        logger.error('Non-singing voice detected: {}'.format(audio_fn))
 
     times = librosa.frames_to_time(range(len(notes)), sr=sr, hop_length=hop_size)
   
@@ -107,8 +107,8 @@ def get_pitch_contour(audio_fn, sr, out_fn, **kwargs):
     return highest_note, lowest_note
 
 
-def save_piano_roll(audio, start_pitch, end_pitch, out_fn, result_path, fs=22050):
-    model_output, midi_data, note_events = predict(audio)
+def save_piano_roll(audio_fn, start_pitch, end_pitch, out_fn, result_path, fs=22050):
+    model_output, midi_data, note_events = predict(audio_fn)
     piano_roll = midi_data.get_piano_roll(fs)[start_pitch:end_pitch]
 
     try:
@@ -119,7 +119,7 @@ def save_piano_roll(audio, start_pitch, end_pitch, out_fn, result_path, fs=22050
                 )
 
     except:
-        logger.info('No MIDI event detected.')
+        logger.error('No MIDI event detected: {}'.format(audio_fn))
 
     makedirs(join(result_path, 'posteriorgram'), exist_ok=True)
 
