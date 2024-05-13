@@ -16,8 +16,8 @@ logger = logging.getLogger(__name__)
 def get_amp_env(y, sr, out_fn, export=True, **kwargs):
     amin = 1e-10
     hop_size = kwargs['hop_size']
-    win_length = kwargs['win_length']
     result_path = kwargs['result_path']
+    win_length = kwargs['win_length']
 
     amp_env = []
 
@@ -70,7 +70,6 @@ def get_metadata(fn, env_fn, **kwargs):
 def get_pitch_contour(audio_fn, sr, out_fn, **kwargs):
     hop_size = kwargs['hop_size']
     win_length = kwargs['win_length']
-
     result_path = kwargs['result_path']
 
     pitch, _ = pyin(audio_fn, inputSampleRate=None, frame_length=win_length, hop_length=hop_size)
@@ -122,8 +121,7 @@ def save_piano_roll(audio, start_pitch, end_pitch, out_fn, result_path, fs=22050
     except:
         logger.info('No MIDI event detected.')
 
-    if not exists(join(result_path, 'posteriorgram')):
-        makedirs(join(result_path, 'posteriorgram'))
+    makedirs(join(result_path, 'posteriorgram'), exist_ok=True)
 
     plt.ylabel('Note')
     plt.xlabel('Time (s)')
