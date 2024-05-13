@@ -53,8 +53,6 @@ def get_spec_feats(fn, env_fn, **kwargs):
     plt.savefig(join(result_path, 'spectrogram', out_fn))
     plt.close()
 
-
-
     #feats.append(format_str.format(stats.mode(tempos).mode))
     #feats.append(format_str.format(max_db))
 

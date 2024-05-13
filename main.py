@@ -4,6 +4,7 @@ import hydra
 import csv
 from tqdm import tqdm
 import glob
+# from pathlib import Path <- save for later :)
 from os.path import join
 from os import makedirs
 import utils 
@@ -14,44 +15,69 @@ logger = logging.getLogger(__name__)
 
 os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
 
-@hydra.main(version_base=None, config_path="conf", config_name="config")
-def main(cfg : DictConfig) -> None:
-    audio_path = cfg.input.audio_path
-    csv_path = cfg.output.csv_path
-    result_path = cfg.output.result_path
-    makedirs(result_path, exist_ok=True)
 
+@hydra.main(version_base=None, config_path="conf", config_name="config")
+def main(cfg: DictConfig) -> None:
+    audio_path = cfg.input.audio_path
+
+    audio_folders = glob.glob(join(audio_path, "*"))
+
+    for audio_folder in audio_folders:
+        process_audio(audio_folder, cfg)
+
+    logger.info('Done')
+
+
+def get_audio_list(audio_folder):
+    audios = []
+
+    audios += glob.iglob(join(audio_folder, '*.wav'), recursive=True)
+    audios += glob.iglob(join(audio_folder, '*.mp3'), recursive=True)
+    audios += glob.iglob(join(audio_folder, '*.aif'), recursive=True)
+    audios = sorted(audios)
+
+    return audios
+
+
+def process_audio(audio_folder, cfg):
+    csv_fn = cfg.output.csv_fn
     hop_size = cfg.transform.hop_size
     n_fft = cfg.transform.n_fft
     log_spec = cfg.transform.log_spec
     win_length = n_fft
 
-    audios = sorted(glob.glob(join(audio_path, '*')))
+    result_base_path = cfg.output.result_base_path
+    out_folder_name = audio_folder.split('/')[-1].replace(' ', '_').lower()
+    result_path = join(result_base_path, out_folder_name)
+    makedirs(result_path, exist_ok=True)
 
-    with open(csv_path, 'w') as csv_file:
+    audios = get_audio_list(audio_folder)
+
+    with open(join(str(result_path), csv_fn), 'w') as csv_file:
         writer = csv.writer(csv_file)
-        cols = ["filename", "sample_rate", "duration", "is_mono", 'bpm', 'max_db', 'high_note', 'low_note', 'avg_spec_cent', 'avg_spec_cont', 'avg_spec_flat']
+        cols = ["filename", "sample_rate", "duration", "is_mono", 'bpm', 'max_db', 'high_note', 'low_note',
+                'avg_spec_cent', 'avg_spec_cont', 'avg_spec_flat']
         writer.writerow(cols)
 
         for audio in tqdm(audios):
             fn = audio.split('/')[-1]
             fn_no_ext = fn.split('.')[0]
 
-            metadata = utils.get_metadata(audio, fn_no_ext, n_fft=n_fft, hop_size=hop_size, result_path=result_path, win_length=win_length)
+            metadata = utils.get_metadata(audio, fn_no_ext, n_fft=n_fft, hop_size=hop_size, result_path=result_path,
+                                          in_length=win_length)
             feats = spec_feats.get_spec_feats(audio, fn_no_ext, n_fft=n_fft, hop_size=hop_size,
                                               result_path=result_path, out_fn=fn_no_ext, log_spec=log_spec)
 
-            highest, lowest = utils.get_pitch_contour(audio, metadata[1], fn_no_ext, hop_size=hop_size, result_path=result_path, win_length=win_length)
+            highest, lowest = utils.get_pitch_contour(audio, metadata[1], fn_no_ext, hop_size=hop_size,
+                                                      result_path=result_path, win_length=win_length)
             # midi posteriorgram
-            utils.save_piano_roll(audio,0,127,fn_no_ext, result_path, metadata[1])
+            utils.save_piano_roll(audio, 0, 127, fn_no_ext, result_path, metadata[1])
 
             metadata.append(highest)
             metadata.append(lowest)
             metadata.extend(feats)
 
             writer.writerow(metadata)
-
-    logger.info('Done')
 
 
 if __name__ == '__main__':

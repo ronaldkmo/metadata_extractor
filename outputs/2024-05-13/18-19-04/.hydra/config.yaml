@@ -1,0 +1,11 @@
+project_name: male_uk
+root_dir: /Users/ronaldmo/Downloads/project/casbi_voice_project
+input:
+  audio_path: ${root_dir}/voice_dataset/audio/Short Sample/Bounces/Male
+output:
+  result_base_path: ${root_dir}/metadata/
+  csv_fn: metadata.csv
+transform:
+  hop_size: 512
+  n_fft: 2048
+  log_spec: true
