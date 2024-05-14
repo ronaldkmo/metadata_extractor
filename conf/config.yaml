@@ -1,11 +1,18 @@
 root_dir: /Users/ronaldmo/Downloads/project/casbi_voice_project
+extract_metadata: True
+extract_spec_feats: True
+extract_posteriorgram: False
+extract_pitch_contour: True
+
 input:
   audio_path: ${root_dir}/voice_dataset/audio/Short Sample/Bounces/Female
+
 output:
   result_base_path: metadata
   csv_fn: metadata.csv
   fig_width: 6
   fig_height: 4
+
 transform:
   hop_size: 512
   n_fft: 2048
