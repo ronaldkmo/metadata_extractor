@@ -1,6 +1,4 @@
-import pretty_midi
 from basic_pitch.inference import predict, Model
-from basic_pitch import ICASSP_2022_MODEL_PATH
 import librosa
 import numpy as np
 from os.path import join, exists
