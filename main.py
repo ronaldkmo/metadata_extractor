@@ -4,6 +4,7 @@ import os
 from os import makedirs
 from os.path import join
 import csv
+import librosa
 
 import hydra
 from omegaconf import DictConfig
@@ -72,6 +73,8 @@ def process_audio(audio_folder, cfg):
 
         metadata = []
 
+        _, sr = librosa.load(audio, sr=None)
+
         if extract_metadata:
             pbar.set_description('Extracting metadata: {}'.format(join(folder_name, fn)))
             metadata = utils.get_metadata(audio, fn_no_ext, n_fft=n_fft, hop_size=hop_size, result_path=result_path,
@@ -85,7 +88,7 @@ def process_audio(audio_folder, cfg):
 
         if extract_pitch_contour:
             pbar.set_description('Extracting pitch contour: {}'.format(join(folder_name, fn)))
-            highest, lowest = utils.get_pitch_contour(audio, metadata[1], fn_no_ext, hop_size=hop_size,
+            highest, lowest = utils.get_pitch_contour(audio, sr, fn_no_ext, hop_size=hop_size,
                                                       result_path=result_path, win_length=win_length,
                                                       fig_width=fig_width, fig_height=fig_height)
             metadata.append(highest)
@@ -94,7 +97,7 @@ def process_audio(audio_folder, cfg):
         if extract_posteriorgram:
             pbar.set_description('Extracting posteriorgram: {}'.format(join(folder_name, fn)))
             # midi posteriorgram
-            utils.save_piano_roll(audio, 0, 127, fn_no_ext, result_path, metadata[1],
+            utils.save_piano_roll(audio, 0, 127, fn_no_ext, result_path, sr,
                                   fig_width=fig_width, fig_height=fig_height)
 
         metadata_list.append(metadata)

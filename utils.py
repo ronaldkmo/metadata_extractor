@@ -111,19 +111,20 @@ def get_pitch_contour(audio_fn, sr, out_fn, **kwargs):
     return highest_note, lowest_note
 
 
-def save_piano_roll(audio_fn, start_pitch, end_pitch, out_fn, result_path, fs=22050, fig_width=6, fig_height=4):
+def save_piano_roll(audio_fn, start_pitch, end_pitch, out_fn, result_path, sr=22050, fig_width=6, fig_height=4):
     model_output, midi_data, note_events = predict(audio_fn)
-    piano_roll = midi_data.get_piano_roll(fs)[start_pitch:end_pitch]
+    piano_roll = midi_data.get_piano_roll(sr)[start_pitch:end_pitch]
 
     try:
         # Use librosa's specshow function for displaying the piano roll
         librosa.display.specshow(piano_roll,
-                hop_length=1, sr=fs, x_axis='time', y_axis='cqt_note',
+                hop_length=1, sr=sr, x_axis='time', y_axis='cqt_note',
                 fmin=pretty_midi.note_number_to_hz(start_pitch),
                 )
 
-    except:
+    except Exception as e:
         logger.error('No MIDI event detected: {}'.format(audio_fn))
+        logger.error(e)
 
     makedirs(join(result_path, 'posteriorgram'), exist_ok=True)
 
