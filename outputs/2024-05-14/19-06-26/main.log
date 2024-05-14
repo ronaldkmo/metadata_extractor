@@ -1,0 +1,26 @@
+[2024-05-14 19:06:34,482][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-14 19:06:34,482][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+[2024-05-14 19:06:51,446][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-14 19:06:51,446][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+[2024-05-14 19:07:07,282][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-14 19:07:07,282][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+[2024-05-14 19:07:20,740][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-14 19:07:20,740][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+[2024-05-14 19:07:31,995][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-14 19:07:31,995][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+[2024-05-14 19:07:46,434][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-14 19:07:46,434][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+[2024-05-14 19:08:00,910][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-14 19:08:00,911][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+[2024-05-14 19:08:16,233][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-14 19:08:16,233][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+[2024-05-14 19:08:29,880][utils][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_09.wav
+[2024-05-14 19:08:30,864][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-14 19:08:30,864][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+[2024-05-14 19:08:48,233][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-14 19:08:48,233][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+[2024-05-14 19:09:03,622][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-14 19:09:03,623][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+[2024-05-14 19:09:21,642][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-14 19:09:21,642][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+[2024-05-14 19:09:38,996][__main__][INFO] - Done
