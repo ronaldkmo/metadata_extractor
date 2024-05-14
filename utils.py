@@ -18,6 +18,8 @@ def get_amp_env(y, sr, out_fn, export=True, **kwargs):
     hop_size = kwargs['hop_size']
     result_path = kwargs['result_path']
     win_length = kwargs['win_length']
+    fig_width = kwargs['fig_width']
+    fig_height = kwargs['fig_height']
 
     amp_env = []
 
@@ -34,7 +36,7 @@ def get_amp_env(y, sr, out_fn, export=True, **kwargs):
 
         frames = range(len(amp_env))
         t = librosa.frames_to_time(frames, sr=sr, hop_length=hop_size)
-        plt.figure(figsize=(6, 4))
+        plt.figure(figsize=(fig_width, fig_height))
         plt.plot(t, amp_env, color="r")
         plt.ylim((-100, 0))
         plt.ylabel('dB')
@@ -71,6 +73,8 @@ def get_pitch_contour(audio_fn, sr, out_fn, **kwargs):
     hop_size = kwargs['hop_size']
     win_length = kwargs['win_length']
     result_path = kwargs['result_path']
+    fig_width = kwargs['fig_width']
+    fig_height = kwargs['fig_height']
 
     pitch, _ = pyin(audio_fn, inputSampleRate=None, frame_length=win_length, hop_length=hop_size)
     pitch[pitch < 0] = 0
@@ -93,9 +97,9 @@ def get_pitch_contour(audio_fn, sr, out_fn, **kwargs):
 
     times = librosa.frames_to_time(range(len(notes)), sr=sr, hop_length=hop_size)
   
-    plt.figure(figsize=(6, 4))
+    plt.figure(figsize=(fig_width, fig_height))
     plt.plot(times, notes, color="r")
-    plt.ylabel('MIDI Note')
+    plt.ylabel('MIDI Note (C4=60)')
     plt.xlabel('Time (s)')
     plt.title('Pitch Contour')
 
@@ -107,7 +111,7 @@ def get_pitch_contour(audio_fn, sr, out_fn, **kwargs):
     return highest_note, lowest_note
 
 
-def save_piano_roll(audio_fn, start_pitch, end_pitch, out_fn, result_path, fs=22050):
+def save_piano_roll(audio_fn, start_pitch, end_pitch, out_fn, result_path, fs=22050, fig_width=6, fig_height=4):
     model_output, midi_data, note_events = predict(audio_fn)
     piano_roll = midi_data.get_piano_roll(fs)[start_pitch:end_pitch]
 
@@ -123,6 +127,7 @@ def save_piano_roll(audio_fn, start_pitch, end_pitch, out_fn, result_path, fs=22
 
     makedirs(join(result_path, 'posteriorgram'), exist_ok=True)
 
+    plt.figure(figsize=(fig_width, fig_height))
     plt.ylabel('Note')
     plt.xlabel('Time (s)')
     plt.title('Posteriorgram')
