@@ -2,3 +2,18 @@
 [2024-05-13 18:38:42,868][utils][INFO] - Non-singing voice detected: ../data/voice_dataset/audio/Short Sample/Bounces/Male/Male France/Male_Fr_06.wav
 [2024-05-13 18:39:22,371][utils][INFO] - Non-singing voice detected: ../data/voice_dataset/audio/Short Sample/Bounces/Male/Male France/Male_Fr_12.wav
 [2024-05-13 18:39:27,551][utils][INFO] - Non-singing voice detected: ../data/voice_dataset/audio/Short Sample/Bounces/Male/Male France/Male_Fr_13.wav
+[2024-05-13 18:41:16,008][utils][INFO] - Non-singing voice detected: ../data/voice_dataset/audio/Short Sample/Bounces/Male/Male France/Male_Fr_30.wav
+[2024-05-13 18:41:20,906][utils][INFO] - Non-singing voice detected: ../data/voice_dataset/audio/Short Sample/Bounces/Male/Male France/Male_Fr_31.wav
+[2024-05-13 18:41:28,112][utils][INFO] - Non-singing voice detected: ../data/voice_dataset/audio/Short Sample/Bounces/Male/Male France/Male_Fr_32.wav
+[2024-05-13 18:41:34,050][utils][INFO] - Non-singing voice detected: ../data/voice_dataset/audio/Short Sample/Bounces/Male/Male France/Male_Fr_33.wav
+[2024-05-13 18:41:38,534][utils][INFO] - Non-singing voice detected: ../data/voice_dataset/audio/Short Sample/Bounces/Male/Male France/Male_Fr_34.wav
+[2024-05-13 18:41:43,260][utils][INFO] - Non-singing voice detected: ../data/voice_dataset/audio/Short Sample/Bounces/Male/Male France/Male_Fr_35.wav
+[2024-05-13 18:41:48,951][utils][INFO] - Non-singing voice detected: ../data/voice_dataset/audio/Short Sample/Bounces/Male/Male France/Male_Fr_36.wav
+[2024-05-13 19:19:32,257][utils][INFO] - Non-singing voice detected: ../data/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_81.wav
+[2024-05-13 19:19:49,115][utils][INFO] - Non-singing voice detected: ../data/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_84.wav
+[2024-05-13 19:19:49,735][utils][INFO] - No MIDI event detected: ../data/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_84.wav
+[2024-05-13 19:19:53,220][utils][INFO] - Non-singing voice detected: ../data/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_85.wav
+[2024-05-13 19:20:56,944][utils][INFO] - Non-singing voice detected: ../data/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_90.wav
+[2024-05-13 19:20:57,582][utils][INFO] - No MIDI event detected: ../data/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_90.wav
+[2024-05-13 19:21:21,709][utils][INFO] - Non-singing voice detected: ../data/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_94.wav
+[2024-05-13 19:23:07,594][__main__][INFO] - Done
