@@ -10,6 +10,7 @@ class FeatExtractor:
         self.fig_height = fig_height
         self.hop_size = hop_size
         self.win_length = win_length
+        
 
     def get_samples(self, audio_fn):
         self.y, self.sr = librosa.load(audio_fn, sr=None)

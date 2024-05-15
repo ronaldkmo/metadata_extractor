@@ -4,7 +4,6 @@ import os
 from os import makedirs
 from os.path import join
 import csv
-
 import hydra
 from omegaconf import DictConfig
 from tqdm import tqdm
@@ -52,6 +51,7 @@ def process_audio(audio_folder, cfg):
     result_base_path = cfg.output.result_base_path
     fig_width = cfg.output.fig_width
     fig_height = cfg.output.fig_height
+    font_size = cfg.output.font_size
 
     extract_metadata = cfg.extract_metadata
     extract_spec_feats = cfg.extract_spec_feats
@@ -70,8 +70,8 @@ def process_audio(audio_folder, cfg):
     pbar = tqdm(audios)
 
     for audio in pbar:
-        fd_extractor = FDFeatExtractor(n_fft, hop_size, win_length, fig_width, fig_height, result_path, log_spec)
-        td_extractor = TDFeatExtractor(hop_size, win_length, result_path, start_pitch, end_pitch, fig_width, fig_height)
+        fd_extractor = FDFeatExtractor(n_fft, hop_size, win_length, fig_width, fig_height, result_path, font_size, log_spec)
+        td_extractor = TDFeatExtractor(hop_size, win_length, result_path, start_pitch, end_pitch, fig_width, fig_height, font_size=font_size)
 
         out_fn = audio.split('/')[-1]
         out_fn_no_ext = out_fn.split('.')[0]

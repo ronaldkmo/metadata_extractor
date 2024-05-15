@@ -13,13 +13,16 @@ logger = logging.getLogger(__name__)
 
 
 class TDFeatExtractor(FeatExtractor):
-    def __init__(self, hop_size, win_length, result_path, start_pitch, end_pitch, fig_width, fig_height):
+    def __init__(self, hop_size, win_length, result_path, start_pitch, end_pitch, fig_width, fig_height, font_size):
         super().__init__(result_path, hop_size, win_length, fig_width, fig_height)
         self.start_pitch = start_pitch
         self.end_pitch = end_pitch
 
         makedirs(join(self.result_path, 'amp_env'), exist_ok=True)
         makedirs(join(self.result_path, 'pitch_contour'), exist_ok=True)
+        
+        plt.rcParams.update({'font.size': font_size})
+
 
     def gen_amp_env(self, env_out_fn, export=True):
         amin = 1e-10

@@ -7,13 +7,14 @@ from extractor.feat_extractor import FeatExtractor
 
 
 class FDFeatExtractor(FeatExtractor):
-    def __init__(self, n_fft, hop_size, win_length, fig_width, fig_height, result_path, log_spec=True,):
+    def __init__(self, n_fft, hop_size, win_length, fig_width, fig_height, result_path, font_size, log_spec=True):
         super().__init__(result_path, hop_size, win_length, fig_width, fig_height)
         self.n_fft = n_fft
         self.log_spec = log_spec
         self.format_str = "{:.3f}"
-        makedirs(join(self.result_path, 'spectrogram'), exist_ok=True)
-
+        makedirs(join(self.result_path, 'spectrogram'), exist_ok=True)        
+        plt.rcParams.update({'font.size': font_size})
+        
     def gen_spectrogram(self, spec_out_fn):
         s = librosa.feature.melspectrogram(y=self.y, sr=self.sr, n_fft=self.n_fft, hop_length=self.hop_size)
 
