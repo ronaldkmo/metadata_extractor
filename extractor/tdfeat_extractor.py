@@ -100,7 +100,8 @@ class TDFeatExtractor(FeatExtractor):
         except ValueError:
             highest_note = '-'
             lowest_note = '-'
-            logger.error(f'\nNon-singing voice detected: {audio_fn}')
+            logger.error('\n')
+            logger.error(f'Non-singing voice detected: {audio_fn}')
             title = 'Pitch Contour: Non-singing voice'
 
         times = librosa.frames_to_time(range(len(notes)), sr=self.sr, hop_length=self.hop_size)
@@ -131,7 +132,8 @@ class TDFeatExtractor(FeatExtractor):
             plt.title('Posteriorgram')
 
         except Exception:
-            logger.error(f'\nNo MIDI event detected: {audio_fn}')
+            logger.error('\n')
+            logger.error(f'No MIDI event detected: {audio_fn}')
             plt.title('Posteriorgram - No MIDI event detected.')
 
         plt.ylabel('Note')

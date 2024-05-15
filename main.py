@@ -82,32 +82,32 @@ def process_audio(audio_folder, cfg):
         fd_extractor.get_samples(audio)
 
         if extract_metadata:
-            pbar.set_description('Extracting metadata: {}'.format(join(folder_name, out_fn)))
+            pbar.set_description(f'Extracting metadata: {join(folder_name, out_fn)}')
             metadata.append(audio)
             metadata.extend(td_extractor.get_metadata())
 
         if extract_amp_env:
-            pbar.set_description('Generating amplitude envelope: {}'.format(join(folder_name, out_fn)))
+            pbar.set_description(f'Generating amplitude envelope: {join(folder_name, out_fn)}')
             amp_env, max_db = td_extractor.gen_amp_env(out_fn_no_ext)
             metadata.append(max_db)
 
         if extract_pitch_contour:
-            pbar.set_description('Extracting pitch contour: {}'.format(join(folder_name, out_fn)))
+            pbar.set_description(f'Extracting pitch contour: {join(folder_name, out_fn)}')
             highest, lowest = td_extractor.gen_pitch_contour(audio, out_fn_no_ext)
             metadata.append(highest)
             metadata.append(lowest)
 
         if extract_spec_feats:
-            pbar.set_description('Extracting spectral feats: {}'.format(join(folder_name, out_fn)))
+            pbar.set_description(f'Extracting spectral feats: {join(folder_name, out_fn)}')
             feats = fd_extractor.get_spec_feats()
             metadata.extend(feats)
 
         if extract_spectrograms:
-            pbar.set_description('Generating spectrogram: {}'.format(join(folder_name, out_fn)))
+            pbar.set_description(f'Generating spectrogram: {join(folder_name, out_fn)}')
             fd_extractor.gen_spectrogram(out_fn_no_ext)
 
         if extract_posteriorgrams:
-            pbar.set_description('Extracting posteriorgram: {}'.format(join(folder_name, out_fn)))
+            pbar.set_description(f'Extracting posteriorgram: {join(folder_name, out_fn)}')
             # midi posteriorgram
             td_extractor.gen_posteriorgram(audio, out_fn_no_ext)
 
