@@ -11,6 +11,8 @@ from extractor.feat_extractor import FeatExtractor
 import logging
 logger = logging.getLogger(__name__)
 
+import warnings
+warnings.filterwarnings("ignore")
 
 class TDFeatExtractor(FeatExtractor):
     def __init__(self, hop_size, win_length, result_path, start_pitch, end_pitch, fig_width, fig_height, font_size):
