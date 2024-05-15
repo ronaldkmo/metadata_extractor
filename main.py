@@ -97,7 +97,7 @@ def process_audio(audio_folder, cfg):
         if extract_posteriorgram:
             pbar.set_description('Extracting posteriorgram: {}'.format(join(folder_name, fn)))
             # midi posteriorgram
-            utils.save_piano_roll(audio, 0, 127, fn_no_ext, result_path, sr,
+            utils.save_piano_roll(audio, 0, 128, fn_no_ext, result_path, sr,
                                   fig_width=fig_width, fig_height=fig_height)
 
         metadata_list.append(metadata)
