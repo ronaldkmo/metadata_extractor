@@ -1,0 +1,12 @@
+[2024-05-15 15:50:42,663][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female Uk/Female_Uk_32.wav
+[2024-05-15 15:50:47,743][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female Uk/Female_Uk_33.wav
+[2024-05-15 15:51:16,543][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female Uk/Female_Uk_37.wav
+[2024-05-15 15:51:25,207][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female Uk/Female_Uk_38.wav
+[2024-05-15 15:51:37,358][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female Uk/Female_Uk_39.wav
+[2024-05-15 15:51:57,704][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female Uk/Female_Uk_41.wav
+[2024-05-15 15:52:06,981][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female Uk/Female_Uk_43.wav
+[2024-05-15 15:52:32,789][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female Uk/Female_Uk_45.wav
+[2024-05-15 15:52:59,640][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female Uk/Female_Uk_47.wav
+[2024-05-15 16:00:22,975][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female Uk/Female_Uk_97.wav
+[2024-05-15 16:00:29,545][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female Uk/Female_Uk_98.wav
+[2024-05-15 16:00:39,942][__main__][INFO] - Done

@@ -12,9 +12,7 @@ from extractor.fdfeat_extractor import FDFeatExtractor
 from extractor.tdfeat_extractor import TDFeatExtractor
 
 logger = logging.getLogger(__name__)
-
 os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
-
 
 @hydra.main(version_base=None, config_path="conf", config_name="config")
 def main(cfg: DictConfig) -> None:

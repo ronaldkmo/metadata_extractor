@@ -1,13 +1,13 @@
 filename,sample_rate,duration,is_mono,bpm,max_db,high_note,low_note,avg_spec_cent,avg_spec_cont,avg_spec_flat
-../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_01.wav,44100,1.94,True,107.67,-14.81,F#4,A#3,2666.0856899506807,22.625937299798633,0.0019487973
-../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_02.wav,44100,2.28,True,152.00,-8.80,A#4,D4,2537.591310594611,21.719407076975553,0.0025017946
-../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_03.wav,44100,1.96,True,139.67,-11.33,A#4,D4,2905.481658304102,21.888288084092668,0.0031570697
-../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_04.wav,44100,1.31,True,92.29,-13.29,G4,D#4,2158.866417552939,23.775162830094633,0.00021939169
-../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_05.wav,44100,2.00,True,114.84,-16.50,F4,C4,2223.779775222604,22.687146981164364,0.0012305927
-../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_06.wav,44100,2.00,True,114.84,-16.50,F4,C4,2223.7753695535193,22.685058697528078,0.0012317623
-../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_07.wav,44100,2.11,True,105.47,-9.65,G#4,A#3,2373.298752230325,22.531156948763915,0.0018427585
-../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_08.wav,44100,1.73,True,147.66,-9.65,B4,C#4,2589.128720691457,22.35936800105017,0.0070886873
-../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_09.wav,44100,2.70,True,89.10,-18.30,-,-,3237.4277640894493,21.514221046263316,0.007409195
-../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_10.wav,44100,2.20,True,129.20,-13.17,B4,D4,2960.5436392054635,20.584798969981378,0.009394274
-../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_11.wav,44100,2.17,True,107.67,-16.19,G4,C#4,3920.923716510967,21.86115411748096,0.00912976
-../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_12.wav,44100,3.78,True,129.20,-16.51,C5,D4,1913.4685076419353,22.609100445236212,0.0029713013
+../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_01.wav,44100,1.94,True,107.67,-14.81,F#4,A#3,2666.085691592667,22.625937302636586,0.0019487973
+../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_02.wav,44100,2.28,True,152.00,-8.80,A#4,D4,2537.59131128443,21.7194070798808,0.0025017946
+../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_03.wav,44100,1.96,True,139.67,-11.33,A#4,D4,2905.481657697861,21.888288087699124,0.0031570697
+../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_04.wav,44100,1.31,True,92.29,-13.29,G4,D#4,2158.8664153420123,23.775162850774482,0.00021939169
+../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_05.wav,44100,2.00,True,114.84,-16.50,F4,C4,2223.7797763398403,22.68714698737183,0.0012305927
+../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_06.wav,44100,2.00,True,114.84,-16.50,F4,C4,2223.775368858182,22.685058711328743,0.0012317622
+../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_07.wav,44100,2.11,True,105.47,-9.65,G#4,A#3,2373.2987511656056,22.53115694247901,0.0018427585
+../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_08.wav,44100,1.73,True,147.66,-9.65,B4,C#4,2589.12871984999,22.359368010731185,0.0070886873
+../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_09.wav,44100,2.70,True,89.10,-18.30,-,-,3237.42776391102,21.51422103150949,0.0074091954
+../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_10.wav,44100,2.20,True,129.20,-13.17,B4,D4,2960.543639916613,20.584798972180003,0.009394274
+../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_11.wav,44100,2.17,True,107.67,-16.19,G4,C#4,3920.9237162284517,21.86115410752649,0.009129761
+../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_12.wav,44100,3.78,True,129.20,-16.51,C5,D4,1913.468507752998,22.609100442814835,0.0029713018

@@ -1,1 +1,14 @@
 [2024-05-15 15:21:17,306][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female Italy/Female_Ita_07.wav
+[2024-05-15 15:25:19,194][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female France/Female_Fr_03.wav
+[2024-05-15 15:25:23,567][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female France/Female_Fr_04.wav
+[2024-05-15 15:25:30,505][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female France/Female_Fr_06.wav
+[2024-05-15 15:25:35,195][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female France/Female_Fr_07.wav
+[2024-05-15 15:26:42,583][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female France/Female_Fr_16.wav
+[2024-05-15 15:27:00,576][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female France/Female_Fr_19.wav
+[2024-05-15 15:27:08,046][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female France/Female_Fr_20.wav
+[2024-05-15 15:27:13,401][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female France/Female_Fr_21.wav
+[2024-05-15 15:34:13,647][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female France/Female_Fr_73.wav
+[2024-05-15 15:34:24,747][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female France/Female_Fr_75.wav
+[2024-05-15 15:35:14,558][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female France/Female_Fr_82.wav
+[2024-05-15 15:35:18,168][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female France/Female_Fr_83.wav
+[2024-05-15 15:36:50,083][__main__][INFO] - Done
