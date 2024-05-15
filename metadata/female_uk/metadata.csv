@@ -1,0 +1,2 @@
+filename,sample_rate,duration,is_mono,bpm,max_db,high_note,low_note,avg_spec_cent,avg_spec_cont,avg_spec_flat
+/Users/ronaldmo/Downloads/project/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female Uk/Female_Uk_01.wav,44100,8.00,True,126.05,-12.09,C#5,B3,3650.3927358116935,25.962317710617086,0.0029775668

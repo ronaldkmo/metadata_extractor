@@ -1,3 +1,5 @@
+import librosa
+
 class FeatExtractor:
     def __init__(self, result_path, hop_size, win_length, fig_width, fig_height):
         self.y = None
@@ -8,18 +10,5 @@ class FeatExtractor:
         self.hop_size = hop_size
         self.win_length = win_length
 
-    @property
-    def y(self):
-        return self._y
-
-    @y.setter
-    def y(self, value):
-        self._y = value
-
-    @property
-    def sr(self):
-        return self._sr
-
-    @sr.setter
-    def sr(self, value):
-        self._sr = value
+    def get_samples(self, audio_fn):
+        self.y, self.sr = librosa.load(audio_fn, sr=None)

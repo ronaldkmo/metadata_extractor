@@ -11,7 +11,6 @@ from tqdm import tqdm
 
 from FDFeatExtractor import FDFeatExtractor
 from TDFeatExtractor import TDFeatExtractor
-import utils
 
 logger = logging.getLogger(__name__)
 
@@ -80,9 +79,8 @@ def process_audio(audio_folder, cfg):
 
         metadata = []
 
-        y, sr = utils.get_samples(audio)
-        td_extractor.y, td_extractor.sr = y, sr
-        fd_extractor.y, fd_extractor.sr = y, sr
+        td_extractor.get_samples(audio)
+        fd_extractor.get_samples(audio)
 
         if extract_metadata:
             pbar.set_description('Extracting metadata: {}'.format(join(folder_name, out_fn)))
@@ -94,6 +92,12 @@ def process_audio(audio_folder, cfg):
             amp_env, max_db = td_extractor.gen_amp_env(out_fn_no_ext)
             metadata.append(max_db)
 
+        if extract_pitch_contour:
+            pbar.set_description('Extracting pitch contour: {}'.format(join(folder_name, out_fn)))
+            highest, lowest = td_extractor.gen_pitch_contour(audio, out_fn_no_ext)
+            metadata.append(highest)
+            metadata.append(lowest)
+
         if extract_spec_feats:
             pbar.set_description('Extracting spectral feats: {}'.format(join(folder_name, out_fn)))
             feats = fd_extractor.get_spec_feats()
@@ -103,12 +107,6 @@ def process_audio(audio_folder, cfg):
             pbar.set_description('Generating spectrogram: {}'.format(join(folder_name, out_fn)))
             fd_extractor.gen_spectrogram(out_fn_no_ext)
 
-
-        if extract_pitch_contour:
-            pbar.set_description('Extracting pitch contour: {}'.format(join(folder_name, out_fn)))
-            highest, lowest = td_extractor.gen_pitch_contour(audio, out_fn_no_ext)
-            metadata.append(highest)
-            metadata.append(lowest)
 
         if extract_posteriorgrams:
             pbar.set_description('Extracting posteriorgram: {}'.format(join(folder_name, out_fn)))
