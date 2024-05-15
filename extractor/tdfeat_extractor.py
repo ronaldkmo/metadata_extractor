@@ -100,7 +100,6 @@ class TDFeatExtractor(FeatExtractor):
         except ValueError:
             highest_note = '-'
             lowest_note = '-'
-            logger.error('\n')
             logger.error(f'Non-singing voice detected: {audio_fn}')
             title = 'Pitch Contour: Non-singing voice'
 
@@ -132,7 +131,6 @@ class TDFeatExtractor(FeatExtractor):
             plt.title('Posteriorgram')
 
         except Exception:
-            logger.error('\n')
             logger.error(f'No MIDI event detected: {audio_fn}')
             plt.title('Posteriorgram - No MIDI event detected.')
 
