@@ -50,6 +50,7 @@ def process_audio(audio_folder, cfg):
     fig_width = cfg.output.fig_width
     fig_height = cfg.output.fig_height
     font_size = cfg.output.font_size
+    headers = cfg.output.headers
 
     extract_metadata = cfg.extract_metadata
     extract_spec_feats = cfg.extract_spec_feats
@@ -105,7 +106,6 @@ def process_audio(audio_folder, cfg):
             pbar.set_description('Generating spectrogram: {}'.format(join(folder_name, out_fn)))
             fd_extractor.gen_spectrogram(out_fn_no_ext)
 
-
         if extract_posteriorgrams:
             pbar.set_description('Extracting posteriorgram: {}'.format(join(folder_name, out_fn)))
             # midi posteriorgram
@@ -116,9 +116,7 @@ def process_audio(audio_folder, cfg):
     if extract_metadata:
         with open(join(str(result_path), csv_fn), 'w') as csv_file:
             writer = csv.writer(csv_file)
-            cols = ["filename", "sample_rate", "duration", "is_mono", 'bpm', 'max_db', 'high_note', 'low_note',
-                    'avg_spec_cent', 'avg_spec_cont', 'avg_spec_flat']
-            writer.writerow(cols)
+            writer.writerow(headers)
 
             pbar = tqdm(metadata_list)
             for metadata in pbar:
