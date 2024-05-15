@@ -10,11 +10,13 @@ input:
 output:
   result_base_path: metadata
   csv_fn: metadata.csv
-  fig_width: 6
-  fig_height: 4
+  fig_width: 15
+  fig_height: 12
 
 transform:
   hop_size: 512
   n_fft: 2048
   log_spec: True
+  start_pitch: 24
+  end_pitch: 97
 
