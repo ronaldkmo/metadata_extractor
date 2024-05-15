@@ -1,0 +1,21 @@
+root_dir: /Users/ronaldmo/Downloads/project/casbi_voice_project
+extract_metadata: false
+extract_spec_feats: false
+extract_spectrograms: false
+extract_posteriorgrams: false
+extract_pitch_contour: true
+extract_amp_env: false
+input:
+  audio_path: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Male
+output:
+  result_base_path: metadata
+  csv_fn: metadata.csv
+  fig_width: 15
+  fig_height: 12
+  font_size: 18
+transform:
+  hop_size: 512
+  n_fft: 2048
+  log_spec: true
+  start_pitch: 24
+  end_pitch: 97

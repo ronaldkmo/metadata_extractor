@@ -18,8 +18,6 @@ class TDFeatExtractor(FeatExtractor):
         self.start_pitch = start_pitch
         self.end_pitch = end_pitch
         
-        self.y_labels = librosa.midi_to_note(np.arange(self.start_pitch, self.end_pitch)))
-        self.y_values = np.arange(self.start_pitch, self.end_pitch)
 
         makedirs(join(self.result_path, 'amp_env'), exist_ok=True)
         makedirs(join(self.result_path, 'pitch_contour'), exist_ok=True)
@@ -83,25 +81,33 @@ class TDFeatExtractor(FeatExtractor):
                 notes.append(np.nan)
             else:
                 notes.append(librosa.hz_to_midi(p)[0])
-
+                
+        plt.figure(figsize=(self.fig_width, self.fig_height))
+      
         try:
             highest_note = librosa.midi_to_note(np.nanmax(notes), unicode=False)
             lowest_note = librosa.midi_to_note(np.nanmin(notes), unicode=False)
-
+            title = 'Pitch Contour'
+            
+            max_pitch = int(np.nanmax(notes)) + 5
+            min_pitch = int(np.nanmin(notes)) - 5
+            
+            self.y_labels = librosa.midi_to_note(np.arange(min_pitch, max_pitch))
+            self.y_values = np.arange(min_pitch, max_pitch)
+            plt.yticks(self.y_values, self.y_labels)      
         except ValueError:
             highest_note = '-'
             lowest_note = '-'
             logger.error('Non-singing voice detected: {}'.format(audio_fn))
+            title = 'Pitch Contour: Non-singing voice'
+            
 
         times = librosa.frames_to_time(range(len(notes)), sr=self.sr, hop_length=self.hop_size)
-       
-
-        plt.figure(figsize=(self.fig_width, self.fig_height))
+        
         plt.plot(times, notes, color="r")
         plt.ylabel('Note')
-        plt.y_ticks(self.y_values, self.y_labels)
         plt.xlabel('Time (s)')
-        plt.title('Pitch Contour')
+        plt.title(title)
 
         plt.savefig(join(self.result_path, 'pitch_contour', out_fn))
         plt.close()
@@ -110,6 +116,7 @@ class TDFeatExtractor(FeatExtractor):
 
     def gen_posteriorgram(self, audio_fn, out_fn):
         model_output, midi_data, note_events = predict(audio_fn)
+        
         piano_roll = midi_data.get_piano_roll(self.sr)[self.start_pitch:self.end_pitch]
 
         makedirs(join(self.result_path, 'posteriorgram'), exist_ok=True)

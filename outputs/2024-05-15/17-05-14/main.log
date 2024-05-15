@@ -1,0 +1,25 @@
+[2024-05-15 17:05:16,357][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_01.wav
+[2024-05-15 17:05:16,357][extractor.tdfeat_extractor][ERROR] - cannot call `vectorize` on size 0 inputs unless `otypes` is set
+[2024-05-15 17:05:18,636][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_02.wav
+[2024-05-15 17:05:18,636][extractor.tdfeat_extractor][ERROR] - cannot call `vectorize` on size 0 inputs unless `otypes` is set
+[2024-05-15 17:05:20,589][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_03.wav
+[2024-05-15 17:05:20,590][extractor.tdfeat_extractor][ERROR] - cannot call `vectorize` on size 0 inputs unless `otypes` is set
+[2024-05-15 17:05:21,978][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_04.wav
+[2024-05-15 17:05:21,978][extractor.tdfeat_extractor][ERROR] - cannot call `vectorize` on size 0 inputs unless `otypes` is set
+[2024-05-15 17:05:23,969][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_05.wav
+[2024-05-15 17:05:23,969][extractor.tdfeat_extractor][ERROR] - cannot call `vectorize` on size 0 inputs unless `otypes` is set
+[2024-05-15 17:05:25,962][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_06.wav
+[2024-05-15 17:05:25,962][extractor.tdfeat_extractor][ERROR] - cannot call `vectorize` on size 0 inputs unless `otypes` is set
+[2024-05-15 17:05:28,062][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_07.wav
+[2024-05-15 17:05:28,062][extractor.tdfeat_extractor][ERROR] - cannot call `vectorize` on size 0 inputs unless `otypes` is set
+[2024-05-15 17:05:29,834][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_08.wav
+[2024-05-15 17:05:29,834][extractor.tdfeat_extractor][ERROR] - cannot call `vectorize` on size 0 inputs unless `otypes` is set
+[2024-05-15 17:05:32,458][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_09.wav
+[2024-05-15 17:05:32,458][extractor.tdfeat_extractor][ERROR] - cannot convert float NaN to integer
+[2024-05-15 17:05:34,608][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_10.wav
+[2024-05-15 17:05:34,608][extractor.tdfeat_extractor][ERROR] - cannot call `vectorize` on size 0 inputs unless `otypes` is set
+[2024-05-15 17:05:36,704][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_11.wav
+[2024-05-15 17:05:36,704][extractor.tdfeat_extractor][ERROR] - cannot call `vectorize` on size 0 inputs unless `otypes` is set
+[2024-05-15 17:05:40,287][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_12.wav
+[2024-05-15 17:05:40,287][extractor.tdfeat_extractor][ERROR] - cannot call `vectorize` on size 0 inputs unless `otypes` is set
+[2024-05-15 17:05:40,344][__main__][INFO] - Done
