@@ -4,13 +4,13 @@ import os
 from os import makedirs
 from os.path import join
 import csv
-import librosa
 
 import hydra
 from omegaconf import DictConfig
 from tqdm import tqdm
 
-import spec_feats
+from FDFeatExtractor import FDFeatExtractor
+from TDFeatExtractor import TDFeatExtractor
 import utils
 
 logger = logging.getLogger(__name__)
@@ -56,8 +56,10 @@ def process_audio(audio_folder, cfg):
 
     extract_metadata = cfg.extract_metadata
     extract_spec_feats = cfg.extract_spec_feats
-    extract_posteriorgram = cfg.extract_posteriorgram
+    extract_spectrograms = cfg.extract_spectrograms
+    extract_posteriorgrams = cfg.extract_posteriorgrams
     extract_pitch_contour = cfg.extract_pitch_contour
+    extract_amp_env = cfg.extract_amp_env
 
     out_folder_name = audio_folder.split('/')[-1].replace(' ', '_').lower()
     result_path = join(result_base_path, out_folder_name)
@@ -69,38 +71,49 @@ def process_audio(audio_folder, cfg):
     pbar = tqdm(audios)
 
     for audio in pbar:
-        fn = audio.split('/')[-1]
-        fn_no_ext = fn.split('.')[0]
+        fd_extractor = FDFeatExtractor(n_fft, hop_size, win_length, fig_width, fig_height, result_path, log_spec)
+        td_extractor = TDFeatExtractor(hop_size, win_length, result_path, start_pitch, end_pitch, fig_width, fig_height)
+
+        out_fn = audio.split('/')[-1]
+        out_fn_no_ext = out_fn.split('.')[0]
         folder_name = audio.split('/')[-2]
 
         metadata = []
 
-        _, sr = librosa.load(audio, sr=None)
+        y, sr = utils.get_samples(audio)
+        td_extractor.y, td_extractor.sr = y, sr
+        fd_extractor.y, fd_extractor.sr = y, sr
 
         if extract_metadata:
-            pbar.set_description('Extracting metadata: {}'.format(join(folder_name, fn)))
-            metadata = utils.get_metadata(audio, fn_no_ext, n_fft=n_fft, hop_size=hop_size, result_path=result_path,
-                                          win_length=win_length, fig_width=fig_width, fig_height=fig_height)
+            pbar.set_description('Extracting metadata: {}'.format(join(folder_name, out_fn)))
+            metadata.append(audio)
+            metadata.extend(td_extractor.get_metadata())
+
+        if extract_amp_env:
+            pbar.set_description('Generating amplitude envelope: {}'.format(join(folder_name, out_fn)))
+            amp_env, max_db = td_extractor.gen_amp_env(out_fn_no_ext)
+            metadata.append(max_db)
 
         if extract_spec_feats:
-            pbar.set_description('Extracting spectral feats: {}'.format(join(folder_name, fn)))
-            feats = spec_feats.get_spec_feats(audio, fn_no_ext, n_fft=n_fft, hop_size=hop_size,
-                                              result_path=result_path, out_fn=fn_no_ext, log_spec=log_spec)
+            pbar.set_description('Extracting spectral feats: {}'.format(join(folder_name, out_fn)))
+            feats = fd_extractor.get_spec_feats()
             metadata.extend(feats)
 
+        if extract_spectrograms:
+            pbar.set_description('Generating spectrogram: {}'.format(join(folder_name, out_fn)))
+            fd_extractor.gen_spectrogram(out_fn_no_ext)
+
+
         if extract_pitch_contour:
-            pbar.set_description('Extracting pitch contour: {}'.format(join(folder_name, fn)))
-            highest, lowest = utils.get_pitch_contour(audio, sr, fn_no_ext, hop_size=hop_size,
-                                                      result_path=result_path, win_length=win_length,
-                                                      fig_width=fig_width, fig_height=fig_height)
+            pbar.set_description('Extracting pitch contour: {}'.format(join(folder_name, out_fn)))
+            highest, lowest = td_extractor.gen_pitch_contour(audio, out_fn_no_ext)
             metadata.append(highest)
             metadata.append(lowest)
 
-        if extract_posteriorgram:
-            pbar.set_description('Extracting posteriorgram: {}'.format(join(folder_name, fn)))
+        if extract_posteriorgrams:
+            pbar.set_description('Extracting posteriorgram: {}'.format(join(folder_name, out_fn)))
             # midi posteriorgram
-            utils.save_piano_roll(audio, start_pitch, end_pitch, fn_no_ext, result_path, sr,
-                                  fig_width=fig_width, fig_height=fig_height)
+            td_extractor.gen_posteriorgram(audio, out_fn_no_ext)
 
         metadata_list.append(metadata)
 
