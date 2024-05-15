@@ -112,6 +112,10 @@ def get_pitch_contour(audio_fn, sr, out_fn, **kwargs):
 def save_piano_roll(audio_fn, start_pitch, end_pitch, out_fn, result_path, sr=22050, fig_width=6, fig_height=4):
     model_output, midi_data, note_events = predict(audio_fn)
     piano_roll = midi_data.get_piano_roll(sr)[start_pitch:end_pitch]
+    makedirs(join(result_path, 'posteriorgram'), exist_ok=True)
+    plt.figure(figsize=(fig_width, fig_height))
+    plt.ylabel('Note')
+    plt.xlabel('Time (s)')
 
     try:
         # Use librosa's specshow function for displaying the piano roll
@@ -120,16 +124,19 @@ def save_piano_roll(audio_fn, start_pitch, end_pitch, out_fn, result_path, sr=22
                 fmin=pretty_midi.note_number_to_hz(start_pitch),
                 )
 
+
+        plt.title('Posteriorgram')
+
+        plt.savefig(join(result_path, 'posteriorgram', out_fn))
+        plt.close()
+
     except Exception as e:
         logger.error('No MIDI event detected: {}'.format(audio_fn))
-        logger.error(e)
 
-    makedirs(join(result_path, 'posteriorgram'), exist_ok=True)
+        plt.ylabel('Note')
+        plt.xlabel('Time (s)')
+        plt.title('Error - No MIDI event detected.')
 
-    plt.figure(figsize=(fig_width, fig_height))
-    plt.ylabel('Note')
-    plt.xlabel('Time (s)')
-    plt.title('Posteriorgram')
+        plt.savefig(join(result_path, 'posteriorgram', out_fn))
+        plt.close()
 
-    plt.savefig(join(result_path, 'posteriorgram', out_fn))
-    plt.close()
