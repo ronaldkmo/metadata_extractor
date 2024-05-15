@@ -7,7 +7,7 @@ extract_pitch_contour: True
 extract_amp_env: False
 
 input:
-  audio_path: ${root_dir}/voice_dataset/audio/Short Sample/Bounces/Child
+  audio_path: ${root_dir}/voice_dataset/audio/Short Sample/Bounces/Female
 
 output:
   result_base_path: ${root_dir}/metadata
