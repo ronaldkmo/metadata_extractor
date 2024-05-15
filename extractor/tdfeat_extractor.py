@@ -17,6 +17,9 @@ class TDFeatExtractor(FeatExtractor):
         super().__init__(result_path, hop_size, win_length, fig_width, fig_height)
         self.start_pitch = start_pitch
         self.end_pitch = end_pitch
+        
+        self.y_labels = librosa.midi_to_note(np.arange(self.start_pitch, self.end_pitch)))
+        self.y_values = np.arange(self.start_pitch, self.end_pitch)
 
         makedirs(join(self.result_path, 'amp_env'), exist_ok=True)
         makedirs(join(self.result_path, 'pitch_contour'), exist_ok=True)
@@ -91,10 +94,12 @@ class TDFeatExtractor(FeatExtractor):
             logger.error('Non-singing voice detected: {}'.format(audio_fn))
 
         times = librosa.frames_to_time(range(len(notes)), sr=self.sr, hop_length=self.hop_size)
+       
 
         plt.figure(figsize=(self.fig_width, self.fig_height))
         plt.plot(times, notes, color="r")
-        plt.ylabel('MIDI Note (C4=60)')
+        plt.ylabel('Note')
+        plt.y_ticks(self.y_values, self.y_labels)
         plt.xlabel('Time (s)')
         plt.title('Pitch Contour')
 

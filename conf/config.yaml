@@ -1,10 +1,10 @@
 root_dir: /Users/ronaldmo/Downloads/project/casbi_voice_project
-extract_metadata: True
-extract_spec_feats: True
-extract_spectrograms: True
-extract_posteriorgrams: True
+extract_metadata: False
+extract_spec_feats: False
+extract_spectrograms: False
+extract_posteriorgrams: False
 extract_pitch_contour: True
-extract_amp_env: True
+extract_amp_env: False
 
 input:
   audio_path: ${root_dir}/voice_dataset/audio/Short Sample/Bounces/Female
