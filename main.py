@@ -9,8 +9,8 @@ import hydra
 from omegaconf import DictConfig
 from tqdm import tqdm
 
-from FDFeatExtractor import FDFeatExtractor
-from TDFeatExtractor import TDFeatExtractor
+from extractor.fdfeat_extractor import FDFeatExtractor
+from extractor.tdfeat_extractor import TDFeatExtractor
 
 logger = logging.getLogger(__name__)
 
