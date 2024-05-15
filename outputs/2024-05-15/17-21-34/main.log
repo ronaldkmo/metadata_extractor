@@ -9,3 +9,9 @@
 [2024-05-15 17:22:37,158][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Male/Male France/Male_Fr_34.wav
 [2024-05-15 17:22:38,643][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Male/Male France/Male_Fr_35.wav
 [2024-05-15 17:22:40,656][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Male/Male France/Male_Fr_36.wav
+[2024-05-15 17:33:45,744][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_81.wav
+[2024-05-15 17:33:50,117][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_84.wav
+[2024-05-15 17:33:53,447][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_85.wav
+[2024-05-15 17:34:10,615][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_90.wav
+[2024-05-15 17:34:20,982][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male_Uk_94.wav
+[2024-05-15 17:34:49,036][__main__][INFO] - Done
