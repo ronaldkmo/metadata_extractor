@@ -7,3 +7,6 @@
 [2024-05-15 13:19:51,289][extractor.tdfeatextractor][ERROR] - Non-singing voice detected: /Users/ronaldmo/Downloads/project/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female Uk/Female_Uk_43.wav
 [2024-05-15 13:20:30,401][extractor.tdfeatextractor][ERROR] - Non-singing voice detected: /Users/ronaldmo/Downloads/project/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female Uk/Female_Uk_45.wav
 [2024-05-15 13:21:13,179][extractor.tdfeatextractor][ERROR] - Non-singing voice detected: /Users/ronaldmo/Downloads/project/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female Uk/Female_Uk_47.wav
+[2024-05-15 13:32:41,905][extractor.tdfeatextractor][ERROR] - Non-singing voice detected: /Users/ronaldmo/Downloads/project/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female Uk/Female_Uk_97.wav
+[2024-05-15 13:32:52,310][extractor.tdfeatextractor][ERROR] - Non-singing voice detected: /Users/ronaldmo/Downloads/project/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female Uk/Female_Uk_98.wav
+[2024-05-15 13:33:08,679][__main__][INFO] - Done
