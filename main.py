@@ -18,10 +18,7 @@ os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
 @hydra.main(version_base=None, config_path="conf", config_name="config")
 def main(cfg: DictConfig) -> None:
     audio_path = cfg.input.audio_path
-
     audio_folders = glob.glob(join(audio_path, "*"))
-
-    print(audio_path)
     logger.info(audio_folders)
 
     for audio_folder in audio_folders:
@@ -99,7 +96,6 @@ def process_audio(audio_folder, cfg):
         if extract_spectrograms:
             pbar.set_description('Generating spectrogram: {}'.format(join(folder_name, out_fn)))
             fd_extractor.gen_spectrogram(out_fn_no_ext)
-
 
         if extract_posteriorgrams:
             pbar.set_description('Extracting posteriorgram: {}'.format(join(folder_name, out_fn)))
