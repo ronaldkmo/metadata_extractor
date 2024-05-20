@@ -16,7 +16,6 @@ os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
 def main(cfg: DictConfig) -> None:
     audio_path = cfg.input.audio_path
     audio_folders = glob.glob(join(audio_path, "*"))
-    logger.info(audio_folders)
 
     for audio_folder in audio_folders:
         process_audio(audio_folder, cfg)

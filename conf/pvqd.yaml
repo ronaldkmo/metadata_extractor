@@ -2,7 +2,7 @@ root_dir: /Users/ronaldmo/Downloads/project/pvqd
 extract_metadata: True
 extract_spec_feats: True
 extract_spectrograms: True
-extract_posteriorgrams: True
+extract_posteriorgrams: False
 extract_pitch_contour: True
 extract_amp_env: True
 
