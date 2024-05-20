@@ -1,0 +1,8 @@
+[2024-05-20 16:56:46,090][__main__][INFO] - ['../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl']
+[2024-05-20 16:56:46,555][coremltools][WARNING] - scikit-learn version 1.4.1.post1 is not supported. Minimum required version: 0.17. Maximum required version: 1.1.2. Disabling scikit-learn conversion API.
+[2024-05-20 16:56:48,244][coremltools][WARNING] - Torch version 2.2.1+cu121 has not been tested with coremltools. You may run into unexpected errors. Torch 2.2.0 is the most recent version that has been tested.
+[2024-05-20 16:56:49,058][coremltools][WARNING] - Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+[2024-05-20 16:56:49,089][root][WARNING] - tflite-runtime is not installed. If you plan to use a TFLite Model, reinstall basic-pitch with `pip install 'basic-pitch tflite-runtime'` or `pip install 'basic-pitch[tf]'
+[2024-05-20 16:56:49,090][root][WARNING] - onnxruntime is not installed. If you plan to use an ONNX Model, reinstall basic-pitch with `pip install 'basic-pitch[onnx]'`
+[2024-05-20 16:57:50,951][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_09.wav
+[2024-05-20 16:58:26,407][__main__][INFO] - Done

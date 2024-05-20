@@ -19,9 +19,9 @@ def main(cfg: DictConfig) -> None:
     logger.info(audio_folders)
 
     for audio_folder in audio_folders:
-        logger.info('Done')
-
         process_audio(audio_folder, cfg)
+
+    logger.info('Done')
 
 
 def get_audio_list(audio_folder):
@@ -56,7 +56,6 @@ def process_audio(audio_folder, cfg):
     pbar = tqdm(audios)
 
     for audio in pbar:
-        print(cfg.fd_feat_extract)
         fd_extractor = hydra.utils.instantiate(cfg.fd_feat_extract, result_path=result_path, _convert_="partial")
         td_extractor = hydra.utils.instantiate(cfg.td_feat_extract, result_path=result_path, _convert_="partial")
 

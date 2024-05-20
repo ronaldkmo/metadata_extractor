@@ -10,7 +10,7 @@ input:
   audio_path: ${root_dir}/voice_dataset/audio/Short Sample/Bounces/Child
 
 output:
-  result_base_path: ${root_dir}/metadata
+  result_base_path: ${root_dir}/metadata/casbi
   csv_fn: metadata.csv
   fig_width: 15
   fig_height: 12
