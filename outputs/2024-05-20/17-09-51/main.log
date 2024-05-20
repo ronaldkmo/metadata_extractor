@@ -15,3 +15,6 @@
 [2024-05-20 17:51:42,433][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/pvqd/audio/recording/PT004_ENSS.wav
 [2024-05-20 17:52:00,544][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/pvqd/audio/recording/PT006_ENSS.wav
 [2024-05-20 17:52:25,636][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/pvqd/audio/recording/PT008_ENSS.wav
+[2024-05-20 17:53:01,800][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/pvqd/audio/recording/PT011ENSS.wav
+[2024-05-20 17:53:10,462][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/pvqd/audio/recording/PT012ENSS.wav
+[2024-05-20 17:53:21,040][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/pvqd/audio/recording/PT013ENSS.wav
