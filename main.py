@@ -8,14 +8,11 @@ import hydra
 from omegaconf import DictConfig
 from tqdm import tqdm
 
-from extractor.fdfeat_extractor import FDFeatExtractor
-from extractor.tdfeat_extractor import TDFeatExtractor
-
 logger = logging.getLogger(__name__)
 os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
 
 
-@hydra.main(version_base=None, config_path="conf", config_name="config")
+@hydra.main(version_base=None, config_path="conf", config_name="casbi")
 def main(cfg: DictConfig) -> None:
     audio_path = cfg.input.audio_path
     audio_folders = glob.glob(join(audio_path, "*"))
