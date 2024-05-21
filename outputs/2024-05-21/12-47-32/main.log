@@ -1,0 +1,3 @@
+[2024-05-21 12:47:37,118][coremltools][WARNING] - Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+[2024-05-21 12:47:37,151][root][WARNING] - tflite-runtime is not installed. If you plan to use a TFLite Model, reinstall basic-pitch with `pip install 'basic-pitch tflite-runtime'` or `pip install 'basic-pitch[tf]'
+[2024-05-21 12:47:37,151][root][WARNING] - onnxruntime is not installed. If you plan to use an ONNX Model, reinstall basic-pitch with `pip install 'basic-pitch[onnx]'`

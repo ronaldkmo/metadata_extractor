@@ -1,0 +1,2 @@
+- input.audio_path=../data/pvqd/audio
+- output.result_base_path=metadata/pvqd
