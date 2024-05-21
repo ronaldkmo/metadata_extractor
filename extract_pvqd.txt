@@ -26,3 +26,11 @@ To enable the following instructions: AVX2 FMA, in other operations, rebuild Ten
 [2024-05-21 12:05:08,190][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
 Extracting posteriorgram: recording/BL03 ENSS.wav:   1%|          | 3/296 [06:15<10:13:02, 125.54s/it]Extracting posteriorgram: recording/BL04 ENSS.wav:   1%|          | 3/296 [06:15<10:13:02, 125.54s/it][2024-05-21 12:07:16,548][absl][INFO] - Fingerprint not found. Saved model loading will continue.
 [2024-05-21 12:07:16,548][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+Extracting posteriorgram: recording/BL04 ENSS.wav:   1%|▏         | 4/296 [07:48<9:08:37, 112.73s/it] Extracting posteriorgram: recording/BL05_ENSS.wav:   1%|▏         | 4/296 [07:48<9:08:37, 112.73s/it][2024-05-21 12:08:49,768][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-21 12:08:49,768][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+Extracting posteriorgram: recording/BL05_ENSS.wav:   2%|▏         | 5/296 [09:26<8:41:01, 107.43s/it]Extracting posteriorgram: recording/BL06_ENSS.wav:   2%|▏         | 5/296 [09:26<8:41:01, 107.43s/it][2024-05-21 12:10:27,348][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-21 12:10:27,349][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+Extracting posteriorgram: recording/BL06_ENSS.wav:   2%|▏         | 6/296 [11:01<8:19:23, 103.32s/it]Extracting posteriorgram: recording/BL07_ENSS.wav:   2%|▏         | 6/296 [11:01<8:19:23, 103.32s/it][2024-05-21 12:12:03,071][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-21 12:12:03,071][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+Extracting posteriorgram: recording/BL07_ENSS.wav:   2%|▏         | 7/296 [12:34<8:00:00, 99.66s/it] Extracting posteriorgram: recording/BL08_ENSS.wav:   2%|▏         | 7/296 [12:34<8:00:00, 99.66s/it][2024-05-21 12:13:34,754][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-21 12:13:34,754][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
