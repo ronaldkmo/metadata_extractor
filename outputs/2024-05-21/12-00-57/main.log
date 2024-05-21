@@ -1,0 +1,13 @@
+[2024-05-21 12:00:57,797][coremltools][WARNING] - scikit-learn version 1.3.0 is not supported. Minimum required version: 0.17. Maximum required version: 1.1.2. Disabling scikit-learn conversion API.
+[2024-05-21 12:00:59,741][coremltools][WARNING] - TensorFlow version 2.15.0 has not been tested with coremltools. You may run into unexpected errors. TensorFlow 2.12.0 is the most recent version that has been tested.
+[2024-05-21 12:01:02,670][coremltools][WARNING] - Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+[2024-05-21 12:01:02,709][root][WARNING] - tflite-runtime is not installed. If you plan to use a TFLite Model, reinstall basic-pitch with `pip install 'basic-pitch tflite-runtime'` or `pip install 'basic-pitch[tf]'
+[2024-05-21 12:01:02,709][root][WARNING] - onnxruntime is not installed. If you plan to use an ONNX Model, reinstall basic-pitch with `pip install 'basic-pitch[onnx]'`
+[2024-05-21 12:01:16,371][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-21 12:01:16,371][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+[2024-05-21 12:03:06,318][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-21 12:03:06,318][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+[2024-05-21 12:05:08,190][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-21 12:05:08,190][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+[2024-05-21 12:07:16,548][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-21 12:07:16,548][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
