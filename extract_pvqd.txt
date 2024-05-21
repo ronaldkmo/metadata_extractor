@@ -66,3 +66,7 @@ To enable the following instructions: AVX2 FMA, in other operations, rebuild Ten
 [2024-05-21 12:46:05,297][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
 Extracting posteriorgram: recording/LA1002ENSS.wav:   8%|▊         | 23/296 [46:42<8:04:44, 106.54s/it]Extracting posteriorgram: recording/LA1003ENSS.wav:   8%|▊         | 23/296 [46:42<8:04:44, 106.54s/it][2024-05-21 12:47:43,441][absl][INFO] - Fingerprint not found. Saved model loading will continue.
 [2024-05-21 12:47:43,442][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+Extracting posteriorgram: recording/LA1003ENSS.wav:   8%|▊         | 24/296 [48:23<7:55:38, 104.92s/it]Extracting posteriorgram: recording/LA1005_ENSS.wav:   8%|▊         | 24/296 [48:23<7:55:38, 104.92s/it][2024-05-21 12:49:24,996][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-21 12:49:24,996][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+Extracting posteriorgram: recording/LA1005_ENSS.wav:   8%|▊         | 25/296 [49:59<7:41:18, 102.14s/it]Extracting posteriorgram: recording/LA1009_ENSS.wav:   8%|▊         | 25/296 [49:59<7:41:18, 102.14s/it][2024-05-21 12:51:00,679][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-21 12:51:00,679][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
