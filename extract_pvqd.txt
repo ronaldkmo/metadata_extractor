@@ -70,3 +70,9 @@ To enable the following instructions: AVX2 FMA, in other operations, rebuild Ten
 [2024-05-21 12:49:24,996][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
 Extracting posteriorgram: recording/LA1005_ENSS.wav:   8%|▊         | 25/296 [49:59<7:41:18, 102.14s/it]Extracting posteriorgram: recording/LA1009_ENSS.wav:   8%|▊         | 25/296 [49:59<7:41:18, 102.14s/it][2024-05-21 12:51:00,679][absl][INFO] - Fingerprint not found. Saved model loading will continue.
 [2024-05-21 12:51:00,679][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+Extracting posteriorgram: recording/LA1009_ENSS.wav:   9%|▉         | 26/296 [51:56<8:00:19, 106.74s/it]Extracting posteriorgram: recording/LA2001_ENSS.wav:   9%|▉         | 26/296 [51:56<8:00:19, 106.74s/it][2024-05-21 12:52:57,786][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-21 12:52:57,786][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+Extracting posteriorgram: recording/LA2001_ENSS.wav:   9%|▉         | 27/296 [53:44<8:00:07, 107.09s/it]Extracting posteriorgram: recording/LA2004_ENSS.wav:   9%|▉         | 27/296 [53:44<8:00:07, 107.09s/it][2024-05-21 12:54:46,018][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-21 12:54:46,018][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+Extracting posteriorgram: recording/LA2004_ENSS.wav:   9%|▉         | 28/296 [55:57<8:32:02, 114.63s/it]Extracting posteriorgram: recording/LA2007_ENSS.wav:   9%|▉         | 28/296 [55:57<8:32:02, 114.63s/it][2024-05-21 12:56:57,868][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-21 12:56:57,868][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
