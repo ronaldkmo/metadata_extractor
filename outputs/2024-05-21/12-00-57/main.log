@@ -23,3 +23,5 @@
 [2024-05-21 12:15:01,035][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
 [2024-05-21 12:19:39,838][absl][INFO] - Fingerprint not found. Saved model loading will continue.
 [2024-05-21 12:19:39,838][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
+[2024-05-21 12:22:00,820][absl][INFO] - Fingerprint not found. Saved model loading will continue.
+[2024-05-21 12:22:00,820][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
