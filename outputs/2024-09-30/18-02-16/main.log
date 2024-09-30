@@ -1,0 +1,8 @@
+[2024-09-30 18:02:17,488][coremltools][WARNING] - scikit-learn version 1.4.1.post1 is not supported. Minimum required version: 0.17. Maximum required version: 1.1.2. Disabling scikit-learn conversion API.
+[2024-09-30 18:02:19,530][coremltools][WARNING] - TensorFlow version 2.16.1 has not been tested with coremltools. You may run into unexpected errors. TensorFlow 2.12.0 is the most recent version that has been tested.
+[2024-09-30 18:02:20,219][coremltools][WARNING] - Torch version 2.4.0 has not been tested with coremltools. You may run into unexpected errors. Torch 2.2.0 is the most recent version that has been tested.
+[2024-09-30 18:02:20,769][coremltools][WARNING] - Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
+[2024-09-30 18:02:20,780][coremltools][WARNING] - Fail to import BlobReader from libmilstoragepython. No module named 'coremltools.libmilstoragepython'
+[2024-09-30 18:02:20,781][coremltools][WARNING] - Fail to import BlobWriter from libmilstoragepython. No module named 'coremltools.libmilstoragepython'
+[2024-09-30 18:02:20,790][root][WARNING] - tflite-runtime is not installed. If you plan to use a TFLite Model, reinstall basic-pitch with `pip install 'basic-pitch tflite-runtime'` or `pip install 'basic-pitch[tf]'
+[2024-09-30 18:02:20,790][root][WARNING] - onnxruntime is not installed. If you plan to use an ONNX Model, reinstall basic-pitch with `pip install 'basic-pitch[onnx]'`

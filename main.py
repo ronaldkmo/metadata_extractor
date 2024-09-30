@@ -68,7 +68,7 @@ def process_audio(audio_folder, cfg):
 
         if extract_metadata:
             pbar.set_description('Extracting metadata: {}'.format(join(folder_name, out_fn)))
-            metadata.append(audio)
+            metadata.append(audio.split('/')[-1])
             metadata.extend(td_extractor.get_metadata())
 
         if extract_amp_env:
