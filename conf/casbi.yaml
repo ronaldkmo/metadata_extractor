@@ -43,7 +43,15 @@ td_feat_extract:
   fig_height: ${output.fig_height}
   font_size: ${output.font_size}
 
+defaults:
+  - _self_
+  - override hydra/hydra_logging: disabled
+  - override hydra/job_logging: disabled
 
+hydra:
+  output_subdir: null
+  run:
+    dir: .
 
 
 
