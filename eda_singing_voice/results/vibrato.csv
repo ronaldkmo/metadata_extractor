@@ -1,0 +1,95 @@
+vibrato,count,fname
+" """"",10,Child Girl UK
+" 0:01-0:02 ""t""",2,Child Girl UK
+" """"",49,Female France
+" 0:01-0:02 ""t""",21,Female France
+" 0:02-0:03 ""t""",7,Female France
+" 0:01-0:01 ""t""",4,Female France
+" 0:02-0:02 ""t""",4,Female France
+" 0:00-0:01 ""t""",3,Female France
+" 0:03-0:04 ""t""",3,Female France
+" 0:01-0:02 0:03-0:04 ""t""",2,Female France
+" ""t""",1,Female France
+" 0:11-0:12 ""t""",1,Female France
+" 0:01-0:02 0:04-0:05 ""t""",1,Female France
+" 0:02-0:03 0:04-0:05 ""t""",1,Female France
+" ""?""",1,Female France
+" 0:00-0:01 0:02-0:03 ""t""",1,Female France
+" 0:03-0:03 ""t""",1,Female France
+" """"",24,Female Italy
+" 0:02-0:03 ""t""",3,Female Italy
+" 0:00-0:01 ""t""",1,Female Italy
+" 0:01-0:02 ""t""",1,Female Italy
+" """"",61,Female UK
+" 0:02-0:03 ""t""",10,Female UK
+" 0:00-0:01 ""t""",8,Female UK
+" 0:04-0:05 ""t""",6,Female UK
+" 0:01-0:02 ""t""",3,Female UK
+" 0:03-0:04 ""t""",3,Female UK
+" 0:01-0:03 ""t""",2,Female UK
+" 0:05-0:06 ""t""",1,Female UK
+" 0:07-0:08 ""t""",1,Female UK
+" 0:03-0:05 ""t""",1,Female UK
+" 0:04-0:07 ""t""",1,Female UK
+" 0:04-0:06 ""t""",1,Female UK
+" 0:09-0:11 ""t""",1,Female UK
+" 0:02-0:02 ""t""",1,Female UK
+" """"",67,Male UK
+" 0:00-0:01 ""t""",20,Male UK
+" 0:01-0:02 ""t""",12,Male UK
+" 0:02-0:03 ""t""",8,Male UK
+" 0:06-0:07 ""t""",6,Male UK
+" 0:01-0:02 0:03-0:04 ""t""",3,Male UK
+" 0:07-0:08 ""t""",2,Male UK
+" 0:05-0:06 ""t""",2,Male UK
+" 0:01-0:02 0:03-0:04 0:05-0:06 ""t""",1,Male UK
+" ""?""",1,Male UK
+" 0:00-0:00 ""t""",1,Male UK
+" 0:01-0:01 ""t""",1,Male UK
+" 0:08-0:09 ""t""",1,Male UK
+" 0:04-0:05 ""t""",1,Male UK
+ 0:00-0:01 0:02-0:03 0:05-0:06,1,Male UK
+" 0:00-0:01 0:04-0:04 ""t""",1,Male UK
+" 0:06-0:06 ""t""",1,Male UK
+" 0:00-0:01 0:03-0:04 ""t""",1,Male UK
+" 0:01-0:01 0:02-0:03 0:05-0:06 0:07-0:08 ""t""",1,Male UK
+" 0:02-0:02 ""t""",1,Male UK
+" 0:05-0:05 ""t""",1,Male UK
+" 0:02-0:02 0:06-0:07 0:09-0:10 ""t""",1,Male UK
+" 0:00-0:01  0:03-0:04 0:06-0:07 ""t""",1,Male UK
+" """"",22,Male France
+" 0:00-0:01 ""t""",12,Male France
+" 0:01-0:02 0:03-0:04 ""t""",1,Male France
+" 0:01-0:02 ""t""",1,Male France
+" """"",12,Male Spain
+" 0:00-0:01 ""m""",12,Male Spain
+" 0:02-0:03 ""m""",8,Male Spain
+" 0:01-0:02 ""m""",7,Male Spain
+" 0:00-0:01 0:02-0:03 ""m""",3,Male Spain
+" 0:04-0:05 ""m""",2,Male Spain
+" 0:04-0:06 ""m""",2,Male Spain
+" 0:05-0:06 ""m""",2,Male Spain
+" 0:02-0:04 ""m""",2,Male Spain
+" 0:03-0:04 0:04-0:05 ""m""",2,Male Spain
+" 0:03-0:04 ""m""",1,Male Spain
+" 0:03-0:06 ""t""",1,Male Spain
+" 0:00-0:02 ""m""",1,Male Spain
+" 0:07-0:08 ""m""",1,Male Spain
+" 0:01-0:02 0:03-0:04 0:04-0:05 0:05-0:06 ""m""",1,Male Spain
+" 0:00-0:01 0:03-0:04 0:07-0:08 ""m""",1,Male Spain
+" 0:01-0:07 ""m""",1,Male Spain
+" 0:00-0:03 0:04-0:06 ""m""",1,Male Spain
+" 0:00-0:00 ""m""",1,Male Spain
+" 0:06-0:08 ""d""",1,Male Spain
+" 0:01-0:02 0:06-0:07 ""m""",1,Male Spain
+" 0:00-0:01 0:04-0:05 0:09-0:11 ""m""",1,Male Spain
+" 0:02-0:03 0:03-0:04 0:05-0:06 ""m""",1,Male Spain
+" 0:04-0:06 0:07-0:08 ""m""",1,Male Spain
+" """"",250,Annotation
+" ""t"" 0:03-0:05 0:08-0:09",1,Annotation
+" ""t"" 0:02-0:03 0:07-0:09 ",1,Annotation
+" ""t"" 0:01-0:04 0:06-0:09",1,Annotation
+" ""t"" 0:00-0:03 0:03-0:05",1,Annotation
+" ""t"" 0:00-0:02 0:05-0:06",1,Annotation
+" ""t"" ",1,Annotation
+" ""t"" 0:00-0:04",1,Annotation

@@ -11,7 +11,6 @@ from tqdm import tqdm
 logger = logging.getLogger(__name__)
 os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
 
-
 @hydra.main(version_base=None, config_path="conf", config_name="casbi")
 def main(cfg: DictConfig) -> None:
     audio_path = cfg.input.audio_path

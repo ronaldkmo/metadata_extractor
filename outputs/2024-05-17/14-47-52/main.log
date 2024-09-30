@@ -1,3 +1,0 @@
-[2024-05-17 14:47:52,784][__main__][INFO] - ['../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl']
-[2024-05-17 14:47:52,784][__main__][INFO] - Done
-[2024-05-17 14:48:52,340][extractor.tdfeat_extractor][ERROR] - Non-singing voice detected: ../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Chil_Girl_UK_09.wav

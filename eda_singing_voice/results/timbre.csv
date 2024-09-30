@@ -1,0 +1,21 @@
+timbre,count,fname
+3,12,Child Girl UK
+ 3,98,Female France
+ 2,1,Female France
+" ""?""",1,Female France
+3,29,Female Italy
+ 3,83,Female UK
+ 2,15,Female UK
+" ""?""",2,Female UK
+3.0,97,Male UK
+2.0,37,Male UK
+1.0,1,Male UK
+3,26,Male France
+2,6,Male France
+1,4,Male France
+4,66,Male Spain
+ 3,235,Annotation
+ 2,15,Annotation
+" """"",4,Annotation
+ 1,2,Annotation
+ 0,1,Annotation

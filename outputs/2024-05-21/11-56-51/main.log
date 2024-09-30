@@ -1,7 +1,0 @@
-[2024-05-21 11:56:52,024][root][WARNING] - Coremltools is not installed. If you plan to use a CoreML Saved Model, reinstall basic-pitch with `pip install 'basic-pitch[coreml]'`
-[2024-05-21 11:56:52,024][root][WARNING] - tflite-runtime is not installed. If you plan to use a TFLite Model, reinstall basic-pitch with `pip install 'basic-pitch tflite-runtime'` or `pip install 'basic-pitch[tf]'
-[2024-05-21 11:56:52,024][root][WARNING] - onnxruntime is not installed. If you plan to use an ONNX Model, reinstall basic-pitch with `pip install 'basic-pitch[onnx]'`
-[2024-05-21 11:57:04,273][absl][INFO] - Fingerprint not found. Saved model loading will continue.
-[2024-05-21 11:57:04,273][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.
-[2024-05-21 11:58:48,280][absl][INFO] - Fingerprint not found. Saved model loading will continue.
-[2024-05-21 11:58:48,280][absl][INFO] - path_and_singleprint metric could not be logged. Saved model loading will continue.

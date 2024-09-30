@@ -1,4 +1,0 @@
-[2024-05-21 12:39:10,266][coremltools][WARNING] - Torch version 2.2.1+cu121 has not been tested with coremltools. You may run into unexpected errors. Torch 2.2.0 is the most recent version that has been tested.
-[2024-05-21 12:39:11,101][coremltools][WARNING] - Failed to load _MLModelProxy: No module named 'coremltools.libcoremlpython'
-[2024-05-21 12:39:11,133][root][WARNING] - tflite-runtime is not installed. If you plan to use a TFLite Model, reinstall basic-pitch with `pip install 'basic-pitch tflite-runtime'` or `pip install 'basic-pitch[tf]'
-[2024-05-21 12:39:11,133][root][WARNING] - onnxruntime is not installed. If you plan to use an ONNX Model, reinstall basic-pitch with `pip install 'basic-pitch[onnx]'`
