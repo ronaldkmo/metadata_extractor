@@ -1,4 +1,4 @@
-root_dir: /Users/ronaldmo/Downloads/project/CASBI
+root_dir: ../data/casbi_voice_project
 extract_metadata: True
 extract_spec_feats: True
 extract_spectrograms: True
@@ -7,10 +7,10 @@ extract_pitch_contour: True
 extract_amp_env: True
 
 input:
-  audio_path: ${root_dir}/CASBI_DS/Short Sample/Bounces/Child
+  audio_path: ${root_dir}/voice_dataset/audio/Short Sample/Bounces/Child
 
 output:
-  result_base_path: ${root_dir}/CASBI_DS/Annotation/Short Sample/Bounces/Child/
+  result_base_path: ${root_dir}/metadata/
   csv_fn: metadata.csv
   fig_width: 15
   fig_height: 12
