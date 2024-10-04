@@ -8,7 +8,7 @@ import numpy as np
 from YinUtil import RMS
 import librosa
 import matplotlib.pyplot as plt
-import time
+from os.path import join
 
 def pyin(filename, inputSampleRate=44100, channels=1, frame_length=2048, hop_length=256, lowAmp=0.25, onsetSensitivity=0.7, pruneThresh=0.1):
     audio, fs = librosa.load(filename, sr=inputSampleRate)
@@ -30,5 +30,20 @@ def pyin(filename, inputSampleRate=44100, channels=1, frame_length=2048, hop_len
     return np.array(pitchlist), np.array(rmslist)
 
 if __name__ == "__main__":
-    pitch, _ = pyin('src/oboe-a4.wav')
-    print(pitch.ravel())
+    root_dir = '/Users/ronaldmo/Downloads/project/CASBI/CASBI_DS/Short Sample/Bounces/Male/Male UK/'
+    output_dir = 'pyin_out'
+    fns = ['Male_Uk_81.wav', 'Male_Uk_84.wav']
+
+    for fn in fns:
+        audio_fn = join(root_dir, fn)
+        pitch, _ = pyin(audio_fn)
+        pitch = pitch.ravel()
+
+        np.savetxt(join(output_dir, fn.split('.')[0] + '.txt'), pitch, delimiter=',')
+        pitch[pitch <= 0] = float("0")
+        index = range(pitch.shape[0])
+        time_idx = librosa.frames_to_time(index, sr=44100, hop_length=256)
+
+        plt.plot(time_idx, pitch)
+        plt.savefig(join(output_dir, fn.split('.')[0] + '.png'))
+        plt.close()
