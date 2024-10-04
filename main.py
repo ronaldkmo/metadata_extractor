@@ -7,9 +7,15 @@ import csv
 import hydra
 from omegaconf import DictConfig
 from tqdm import tqdm
+import dotenv
 
 logger = logging.getLogger(__name__)
 os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
+
+# Load environment variables from `.env`.
+dotenv.load_dotenv(override=True)
+log = logging.getLogger(__name__)
+
 
 @hydra.main(version_base=None, config_path="conf", config_name="casbi")
 def main(cfg: DictConfig) -> None:
