@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 
 from os.path import join, isfile
 from tqdm import tqdm
-from os import listdir
+from os import listdir, makedirs
 
 def pyin(filename, inputSampleRate=44100, channels=1, frame_length=2048, hop_length=256, lowAmp=0.25, onsetSensitivity=0.7, pruneThresh=0.1):
     audio, fs = librosa.load(filename, sr=inputSampleRate)
@@ -33,13 +33,18 @@ def pyin(filename, inputSampleRate=44100, channels=1, frame_length=2048, hop_len
     return np.array(pitchlist), np.array(rmslist), monoPitch
 
 if __name__ == "__main__":
-    root_dir = '/Users/ronaldmo/Downloads/project/CASBI/CASBI_DS/Short Sample/Bounces/Male/Male UK/'
-    output_dir = 'pyin_out'
+    category = 'Male'
+    location = 'UK'
+    root_dir = f'/Users/ronaldmo/Downloads/project/CASBI/CASBI_DS/Short Sample/Bounces/{category}/{category} {location}/'
+    output_dir = f'pyin_out/{category} {location}'
+
+    makedirs(output_dir, exist_ok=True)
 
     fns = sorted([f for f in listdir(root_dir) if isfile(join(root_dir, f))])
+    num_data = len(fns)
+    num_non_speech = 0
 
     pbar = tqdm(fns)
-
     for fn in pbar:
         audio_fn = join(root_dir, fn)
         pitch, _, _ = pyin(audio_fn)
@@ -59,3 +64,12 @@ if __name__ == "__main__":
             plt.close()
         else:
             pbar.set_description(f'{fn} contains no singing voice.')
+            num_non_speech += 1
+
+    with open(f'{output_dir}/{category}_{location}.txt', 'w') as outfile:
+        lines = []
+        lines.append(f'Number of samples: {num_data}')
+        lines.append(f'Number of non-siniging voices: {num_non_speech}')
+        lines.append(f'Success rate: {(num_data - num_non_speech) / num_data * 100:.2f}%')
+
+        outfile.writelines(lines)
