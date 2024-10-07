@@ -5,7 +5,7 @@ from os.path import join
 from os import makedirs
 import matplotlib.pyplot as plt
 from scipy import stats
-from pyin import pyin
+from test_pyin import pyin
 import pretty_midi
 from extractor.feat_extractor import FeatExtractor
 import logging
