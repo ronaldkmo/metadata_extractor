@@ -1,11 +1,17 @@
 from basic_pitch.inference import predict
+
+import os, sys
+dir = os.path.dirname(os.path.realpath(__file__))
+srcpath = dir + '/../src'
+sys.path.append(srcpath)
+import pYINmain
+
 import librosa
 import numpy as np
 from os.path import join
 from os import makedirs
 import matplotlib.pyplot as plt
 from scipy import stats
-from test_pyin import pyin
 import pretty_midi
 from extractor.feat_extractor import FeatExtractor
 import logging
@@ -15,11 +21,11 @@ import warnings
 warnings.filterwarnings("ignore")
 
 class TDFeatExtractor(FeatExtractor):
-    def __init__(self, hop_size, win_length, result_path, start_pitch, end_pitch, fig_width, fig_height, font_size):
+    def __init__(self, hop_size, win_length, result_path, start_pitch, end_pitch, fig_width, fig_height, font_size, satb_ranges):
         super().__init__(result_path, hop_size, win_length, fig_width, fig_height)
         self.start_pitch = start_pitch
         self.end_pitch = end_pitch
-        
+        self.satb_ranges = satb_ranges
 
         makedirs(join(self.result_path, 'amp_env'), exist_ok=True)
         makedirs(join(self.result_path, 'pitch_contour'), exist_ok=True)
@@ -74,7 +80,7 @@ class TDFeatExtractor(FeatExtractor):
         return metadata
 
     def gen_pitch_contour(self, audio_fn, out_fn):
-        pitch, _ = pyin(audio_fn, inputSampleRate=None, frame_length=self.win_length, hop_length=self.hop_size)
+        pitch, _ = self.pyin(audio_fn, inputSampleRate=None, frame_length=self.win_length, hop_length=self.hop_size)
         pitch[pitch < 0] = 0
 
         notes = []
@@ -89,8 +95,8 @@ class TDFeatExtractor(FeatExtractor):
         try:
             highest_note = librosa.midi_to_note(np.nanmax(notes), unicode=False)
             lowest_note = librosa.midi_to_note(np.nanmin(notes), unicode=False)
+
             title = 'Pitch Contour'
-            
             max_pitch = int(np.nanmax(notes)) + 5
             min_pitch = int(np.nanmin(notes)) - 5
             
@@ -113,7 +119,32 @@ class TDFeatExtractor(FeatExtractor):
         plt.savefig(join(self.result_path, 'pitch_contour', out_fn))
         plt.close()
 
-        return highest_note, lowest_note
+        if lowest_note == '-':
+            voice_type = 'n/a'
+        else:
+            voice_type = self.gen_voice_type(lowest_note, highest_note)
+
+        return highest_note, lowest_note, voice_type
+
+    def gen_voice_type(self, lowest_note, highest_note):
+        vocal_types = ''
+        max_overlap = -1
+        lowest_midi = librosa.note_to_midi(lowest_note)
+        highest_midi = librosa.note_to_midi(highest_note)
+
+        for satb_range in self.satb_ranges:
+            num_overlap = max(0, min(highest_midi, librosa.note_to_midi(satb_range['range'][1]))
+                              - max(lowest_midi, librosa.note_to_midi(satb_range['range'][0])))
+
+            if max_overlap < num_overlap:
+                vocal_types = satb_range['type']
+                max_overlap = num_overlap
+
+        if vocal_types == '':
+            vocal_types = 'n/a'
+
+        return vocal_types
+
 
     def gen_posteriorgram(self, audio_fn, out_fn):
         model_output, midi_data, note_events = predict(audio_fn)
@@ -139,4 +170,26 @@ class TDFeatExtractor(FeatExtractor):
 
         plt.savefig(join(self.result_path, 'posteriorgram', out_fn))
         plt.close()
+
+    def pyin(self, filename, inputSampleRate=44100, channels=1, frame_length=2048, hop_length=256, lowAmp=0.25,
+             onsetSensitivity=0.7, pruneThresh=0.1):
+        audio, fs = librosa.load(filename, sr=inputSampleRate)
+        pYinInst = pYINmain.PyinMain()
+        pYinInst.initialise(channels=channels, inputSampleRate=inputSampleRate, stepSize=hop_length,
+                            blockSize=frame_length,
+                            lowAmp=lowAmp, onsetSensitivity=onsetSensitivity, pruneThresh=pruneThresh)
+
+        pYinInst.m_yin.m_yinBufferSize = int(frame_length / 2)
+        all_frames = librosa.util.frame(audio, frame_length=frame_length, hop_length=hop_length)
+        rmslist = []
+
+        for frame in all_frames.T:
+            fs, rms = pYinInst.process(frame)
+            rmslist.append(rms)
+
+        monoPitch = pYinInst.getSmoothedPitchTrack()
+        pitchlist = [ii.values for ii in fs.m_oSmoothedPitchTrack]
+
+        return np.array(pitchlist), np.array(rmslist)
+
 

@@ -1,17 +1,7 @@
 import pandas as pd
 import librosa
-category = 'Male'
-location = 'UK'
-metadata_path = f'/Users/ronaldmo/Downloads/project/CASBI/CASBI_DS/Annotation/Short Sample/Bounces/{category}/{category} {location}/metadata/metadata.csv'
-
-df = pd.read_csv(metadata_path)
-
-satb_ranges = [{'type': 'B', 'range': ['E2', 'C4']},
-               {'type': 'T', 'range': ['C3', 'F4']},
-               {'type': 'A', 'range': ['G3', 'D5']},
-               {'type': 'S', 'range': ['C4', 'A5']}]
-
-satb_ranges = [{'type': satb_range['type'], 'range': [librosa.note_to_midi(r) for r in satb_range['range']]} for satb_range in satb_ranges]
+import os
+from tqdm import tqdm
 
 def note_to_midi(col: pd.Series):
     return col.apply(
@@ -21,9 +11,6 @@ def note_to_midi(col: pd.Series):
     )
 
 def gen_satb(col_range):
-    #print(col_range.apply(lambda x: x['high_midi'], axis=1))
-    #print(col_range.apply(lambda x: x.low_midi))
-
     return col_range.apply(
         lambda x: satb([x['low_midi'], x['high_midi']])
         if x['low_midi'] != -1
@@ -54,9 +41,35 @@ def satb(v_range: list):
 
     return vocal_types
 
-df['low_midi'] = note_to_midi(df['low_note'])
-df['high_midi'] = note_to_midi(df['high_note'])
-df['satb_type'] = gen_satb(df[['low_midi', 'high_midi']])
-df.drop(['low_midi', 'high_midi'], axis=1, inplace=True)
+if __name__ == '__main__':
+    root_path = '/Users/ronaldmo/Downloads/project/CASBI/CASBI_DS/Annotation/Short Sample/Bounces'
+    folder_list = []
 
-df.to_csv('test.csv', index=False)
+    for root, d_names, f_names in os.walk(root_path):
+        if 'metadata' in d_names:
+            folder_list.append(root)
+
+    pbar = tqdm(folder_list)
+
+    for folder in pbar:
+        metadata_path = f'{folder}/metadata/metadata.csv'
+        df = pd.read_csv(metadata_path)
+
+        if 'satb_type' not in df.columns:
+            pbar.set_description(f'Processing file {metadata_path}')
+
+            satb_ranges = [{'type': 'B', 'range': ['E2', 'C4']},
+                           {'type': 'T', 'range': ['C3', 'F4']},
+                           {'type': 'A', 'range': ['G3', 'D5']},
+                           {'type': 'S', 'range': ['C4', 'A5']}]
+
+            satb_ranges = [{'type': satb_range['type'], 'range': [librosa.note_to_midi(r) for r in satb_range['range']]} for satb_range in satb_ranges]
+
+            df['low_midi'] = note_to_midi(df['low_note'])
+            df['high_midi'] = note_to_midi(df['high_note'])
+            df['satb_type'] = gen_satb(df[['low_midi', 'high_midi']])
+            df.drop(['low_midi', 'high_midi'], axis=1, inplace=True)
+
+            df.to_csv(metadata_path, index=False)
+        else:
+            pbar.set_description(f'Skipped file {metadata_path}')

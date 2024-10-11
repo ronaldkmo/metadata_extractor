@@ -1,4 +1,5 @@
-root_dir: ../data/casbi_voice_project
+#root_dir: ../data/casbi_voice_project
+root_dir: /Users/ronaldmo/Downloads/project/CASBI/CASBI_DS
 extract_metadata: True
 extract_spec_feats: True
 extract_spectrograms: True
@@ -7,7 +8,8 @@ extract_pitch_contour: True
 extract_amp_env: True
 
 input:
-  audio_path: ${root_dir}/voice_dataset/audio/Short Sample/Bounces/Child
+  #audio_path: ${root_dir}/voice_dataset/audio/Short Sample/Bounces/Child
+  audio_path: ${root_dir}/Short Sample/Bounces
 
 output:
   result_base_path: ${root_dir}/metadata/
@@ -42,6 +44,11 @@ td_feat_extract:
   fig_width: ${output.fig_width}
   fig_height: ${output.fig_height}
   font_size: ${output.font_size}
+  satb_ranges:
+    - { 'type': 'b', 'range': [ 'E2', 'C4' ] }
+    - { 'type': 't', 'range': [ 'C3', 'F4' ] }
+    - { 'type': 'a', 'range': [ 'G3', 'D5' ] }
+    - { 'type': 's', 'range': [ 'C4', 'A5' ] }
 
 defaults:
   - _self_

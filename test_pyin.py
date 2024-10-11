@@ -30,7 +30,7 @@ def pyin(filename, inputSampleRate=44100, channels=1, frame_length=2048, hop_len
     monoPitch = pYinInst.getSmoothedPitchTrack()
     pitchlist = [ii.values for ii in fs.m_oSmoothedPitchTrack]
     
-    return np.array(pitchlist), np.array(rmslist), monoPitch
+    return np.array(pitchlist), np.array(rmslist)
 
 if __name__ == "__main__":
     category = 'Male'
@@ -47,7 +47,7 @@ if __name__ == "__main__":
     pbar = tqdm(fns)
     for fn in pbar:
         audio_fn = join(root_dir, fn)
-        pitch, _, _ = pyin(audio_fn)
+        pitch, _ = pyin(audio_fn)
         pitch = pitch.ravel()
 
         if np.any(pitch > 0):

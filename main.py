@@ -20,13 +20,15 @@ log = logging.getLogger(__name__)
 @hydra.main(version_base=None, config_path="conf", config_name="casbi")
 def main(cfg: DictConfig) -> None:
     audio_path = cfg.input.audio_path
-    audio_folders = glob.glob(join(audio_path, "*"))
 
-    for audio_folder in audio_folders:
-        process_audio(audio_folder, cfg)
+    # traverse over all sub-folders
+    for path, d_names, f_names in os.walk(audio_path):
+        # if the current folder is at the deepest level
+        if d_names == []:
+            process_audio(path, cfg)
+            break
 
     logger.info('Done')
-
 
 def get_audio_list(audio_folder):
     audios = []
@@ -84,9 +86,10 @@ def process_audio(audio_folder, cfg):
 
         if extract_pitch_contour:
             pbar.set_description('Extracting pitch contour: {}'.format(join(folder_name, out_fn)))
-            highest, lowest = td_extractor.gen_pitch_contour(audio, out_fn_no_ext)
+            highest, lowest, voice_type = td_extractor.gen_pitch_contour(audio, out_fn_no_ext)
             metadata.append(highest)
             metadata.append(lowest)
+            metadata.append(voice_type)
 
         if extract_spec_feats:
             pbar.set_description('Extracting spectral feats: {}'.format(join(folder_name, out_fn)))
@@ -107,7 +110,7 @@ def process_audio(audio_folder, cfg):
     if extract_metadata:
         with open(join(str(result_path), csv_fn), 'w') as csv_file:
             writer = csv.writer(csv_file)
-            cols = ["filename", "sample_rate", "duration", "is_mono", 'bpm', 'max_db', 'high_note', 'low_note',
+            cols = ["filename", "sample_rate", "duration", "is_mono", 'bpm', 'max_db', 'high_note', 'low_note', 'voice_type',
                     'avg_spec_cent', 'avg_spec_cont', 'avg_spec_flat']
             writer.writerow(cols)
 
