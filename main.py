@@ -17,7 +17,7 @@ dotenv.load_dotenv(override=True)
 log = logging.getLogger(__name__)
 
 
-@hydra.main(version_base=None, config_path="conf", config_name="casbi")
+@hydra.main(version_base=None, config_path="conf", config_name="pvqd")
 def main(cfg: DictConfig) -> None:
     audio_path = cfg.input.audio_path
 
@@ -26,7 +26,6 @@ def main(cfg: DictConfig) -> None:
         # if the current folder is at the deepest level
         if d_names == []:
             process_audio(path, cfg)
-            break
 
     logger.info('Done')
 

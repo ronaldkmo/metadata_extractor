@@ -1,10 +1,10 @@
-root_dir: /Users/ronaldmo/Downloads/project/pvqd
-extract_metadata: False
-extract_spec_feats: False
-extract_spectrograms: False
+root_dir: /Users/ronaldmo/Downloads/project/CASBI/PVQD/
+extract_metadata: True
+extract_spec_feats: True
+extract_spectrograms: True
 extract_posteriorgrams: True
-extract_pitch_contour: False
-extract_amp_env: False
+extract_pitch_contour: True
+extract_amp_env: True
 
 input:
   audio_path: ${root_dir}/audio
@@ -33,6 +33,7 @@ fd_feat_extract:
   font_size: ${output.font_size}
   log_spec: ${transform.log_spec}
 
+
 td_feat_extract:
   _target_: extractor.tdfeat_extractor.TDFeatExtractor
   hop_size: ${transform.hop_size}
@@ -42,7 +43,11 @@ td_feat_extract:
   fig_width: ${output.fig_width}
   fig_height: ${output.fig_height}
   font_size: ${output.font_size}
-
+  satb_ranges:
+    - { 'type': 'b', 'range': [ 'E2', 'C4' ] }
+    - { 'type': 't', 'range': [ 'C3', 'F4' ] }
+    - { 'type': 'a', 'range': [ 'G3', 'D5' ] }
+    - { 'type': 's', 'range': [ 'C4', 'A5' ] }
 
 
 

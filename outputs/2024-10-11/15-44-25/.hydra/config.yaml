@@ -1,0 +1,56 @@
+root_dir: /Users/ronaldmo/Downloads/project/CASBI/PVQD/audio
+extract_metadata: true
+extract_spec_feats: true
+extract_spectrograms: true
+extract_posteriorgrams: true
+extract_pitch_contour: true
+extract_amp_env: true
+input:
+  audio_path: ${root_dir}/audio
+output:
+  result_base_path: ${root_dir}/metadata/pvqd
+  csv_fn: metadata.csv
+  fig_width: 15
+  fig_height: 12
+  font_size: 18
+transform:
+  hop_size: 512
+  n_fft: 2048
+  log_spec: true
+  start_pitch: 24
+  end_pitch: 97
+fd_feat_extract:
+  _target_: extractor.fdfeat_extractor.FDFeatExtractor
+  n_fft: ${transform.n_fft}
+  hop_size: ${transform.hop_size}
+  win_length: ${transform.n_fft}
+  fig_width: ${output.fig_width}
+  fig_height: ${output.fig_height}
+  font_size: ${output.font_size}
+  log_spec: ${transform.log_spec}
+td_feat_extract:
+  _target_: extractor.tdfeat_extractor.TDFeatExtractor
+  hop_size: ${transform.hop_size}
+  win_length: ${transform.n_fft}
+  start_pitch: ${transform.start_pitch}
+  end_pitch: ${transform.end_pitch}
+  fig_width: ${output.fig_width}
+  fig_height: ${output.fig_height}
+  font_size: ${output.font_size}
+  satb_ranges:
+  - type: b
+    range:
+    - E2
+    - C4
+  - type: t
+    range:
+    - C3
+    - F4
+  - type: a
+    range:
+    - G3
+    - D5
+  - type: s
+    range:
+    - C4
+    - A5
