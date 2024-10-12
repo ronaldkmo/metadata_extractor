@@ -1,0 +1,21 @@
+../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female France/Female France Short
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female Italy/Female Italy Short
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Female/Female UK/Female UK Short
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Male/Male France/Male France Short
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Male/Male UK/Male UK Short
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Male/Male Spain/Male Spain Short
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces/Child/Girl/Child Girl UK
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+0it [00:00, ?it/s]0it [00:00, ?it/s]

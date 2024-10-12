@@ -1,0 +1,2 @@
+- input.audio_path=../data/casbi_voice_project/voice_dataset/audio/Short Sample/Bounces
+- output.result_base_path=metadata
